@@ -1,0 +1,515 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>منصة مجلس الشريعة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="منصة تعليمية عربية لأستاذ العلوم الإسلامية. فيها لوحة تحكم للأستاذ لإدارة الدروس والاختبارات والإعلانات والمكتبة، وفضاء للطالب بحساب خاص يتابع فيه الدروس ويجري الاختبارات ويحفظ المفضلة، وقسم دعوي للمقالات والفتاوى. الألوان خضراء هادئة مع خط أميري، ويتحول المظهر إلى الداكن تلقائياً.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: green top bar, scrollable tab strip, one reading column (56rem). Banner image only on home/gate. */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --fg:#17302A; --muted:#55675F; --line:#D3DBD5;
+  --brand:#1F5A4C; --brand-fg:#FFFFFF; --soft:#E3ECE7; --gold:#8A5E0E;
+  --good:#1E7A4A; --bad:#B3392F; --warn:#8A5E0E; --warn-bg:#F6ECD6;
+  --display:'Amiri','Traditional Arabic','Times New Roman',serif;
+  --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101916; --surface:#17231F; --fg:#E6EEE9; --muted:#9CB0A7; --line:#2B3B35;
+    --brand:#16443A; --brand-fg:#F1F7F4; --soft:#1E2E28; --gold:#D9A441;
+    --good:#5CC48A; --bad:#EE7F73; --warn:#E3B461; --warn-bg:#352A12; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101916; --surface:#17231F; --fg:#E6EEE9; --muted:#9CB0A7; --line:#2B3B35;
+  --brand:#16443A; --brand-fg:#F1F7F4; --soft:#1E2E28; --gold:#D9A441;
+  --good:#5CC48A; --bad:#EE7F73; --warn:#E3B461; --warn-bg:#352A12; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.8;min-height:100%}
+.wrap{max-width:56rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--brand);color:var(--brand-fg)}
+.top .wrap{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding-block:.55rem}
+.brand{font-family:var(--display);font-size:1.6rem;font-weight:700;margin-inline-end:auto;line-height:1.3}
+.pill{font-size:.8rem;padding:.1rem .7rem;border-radius:99px;background:rgba(255,255,255,.16);color:var(--brand-fg)}
+.nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;font:inherit;font-size:.95rem;border:0;background:none;color:var(--muted);padding:.7rem .8rem;cursor:pointer;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--brand);font-weight:600;border-bottom-color:var(--gold)}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:var(--fg)}}
+main{padding-block:1.4rem 3rem;display:grid;gap:1.1rem}
+h2{font-family:var(--display);font-size:1.7rem;line-height:1.4;margin:0;text-wrap:balance}
+h3{font-size:1.1rem;margin:0;line-height:1.5}
+h4{font-size:1rem;margin:.9rem 0 .2rem;color:var(--brand)}
+:root[data-theme="dark"] h4{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h4{color:var(--gold)}}
+p{margin:.3rem 0}
+.sub{color:var(--muted);font-size:.9rem}
+.banner{height:clamp(11rem,38vw,21rem);background:#cfc3ae url("banner-kadi.jpg") center 15%/cover no-repeat;border-radius:.5rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;min-width:0}
+.card.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--fg)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.grow{flex:1 1 12rem;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.7rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.7rem .9rem}
+.stat b{display:block;font-family:var(--display);font-size:2rem;line-height:1.2;color:var(--brand)}
+:root[data-theme="dark"] .stat b{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stat b{color:var(--gold)}}
+.btn{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.4rem .95rem;border-radius:.4rem;cursor:pointer}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.sm{font-size:.82rem;padding:.2rem .7rem}
+.btn[disabled]{opacity:.5;cursor:default}
+a.btn{text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .65rem}
+textarea.in{resize:vertical;line-height:1.7}
+label.f{display:grid;gap:.2rem;font-size:.9rem;color:var(--muted)}
+.form{display:grid;gap:.8rem}
+.list{display:grid;gap:.55rem}
+.item{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:.45rem;padding:.6rem .9rem}
+.item .t{flex:1 1 12rem;min-width:0}
+.item .t b{display:block}
+button.item{font:inherit;color:var(--fg);text-align:start;width:100%;cursor:pointer}
+button.item:hover{border-color:var(--brand)}
+.dom{font-family:var(--display);font-size:1.3rem;color:var(--gold);margin:.8rem 0 .1rem}
+.tag{font-size:.78rem;padding:0 .6rem;border-radius:99px;background:var(--soft);color:var(--fg);white-space:nowrap}
+.tag.ok{background:var(--good);color:#fff}
+.tag.no{background:var(--bad);color:#fff}
+.bar{height:.6rem;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:99px}
+.prose ul{margin:.2rem 0;padding-inline-start:1.3rem}
+.prose li{margin:.25rem 0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem;display:grid;gap:.5rem}
+.opt{font:inherit;text-align:start;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.5rem .8rem;cursor:pointer}
+.opt.sel{border-color:var(--brand);background:var(--soft)}
+.opt.right{border-color:var(--good);background:var(--soft);font-weight:600}
+.opt.wrong{border-color:var(--bad)}
+.why{font-size:.92rem;color:var(--muted);border-inline-start:3px solid var(--gold);padding-inline-start:.7rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:.15rem .8rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.qed{border:1px dashed var(--line);border-radius:.5rem;padding:.8rem;display:grid;gap:.5rem}
+video{width:100%;max-height:26rem;border-radius:.4rem;background:#000}
+.toast{position:fixed;inset-inline:0;bottom:max(1rem,env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:20}
+.toast span{background:var(--fg);color:var(--bg);padding:.5rem 1.1rem;border-radius:.5rem;font-size:.92rem;max-width:90vw}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding-bottom:2rem}
+bdi{unicode-bidi:isolate}
+@media (prefers-reduced-motion: no-preference){.bar i{transition:width .4s}}
+</style>
+
+<div id="app"><div class="wrap" style="padding-block:3rem;text-align:center">جارٍ فتح المنصة…</div></div>
+
+<script>
+const SEED={"lessons": [{"title": "العقيدة الإسلامية وأثرها على الفرد والمجتمع", "domain": "العقيدة والفكر", "body": "## التعريف\n- العقيدة الإسلامية هي التصديق الجازم بما يجب لله تعالى من الألوهية والربوبية والأسماء والصفات، وبأركان الإيمان الستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.\n\n## أثرها في الفرد\n- تعرّف الإنسان على ذاته ومصيره: يعلم أن الله خلقه لعبادته وأن مرجعه إليه.\n- الطمأنينة والاستقرار النفسي: يطمئن قلب المؤمن بذكر الله ويرضى بقضائه.\n- الاستقامة والبعد عن الانحراف والجريمة: لأن المؤمن يستشعر مراقبة ربه له.\n\n## أثرها في المجتمع\n- الأخوة والتضامن: توحيد الله يجعل المسلمين إخوة في الشدة والرخاء.\n- الصلاح والإصلاح: الإيمان قوة تدفع إلى التغيير الإيجابي، ومنه الأمر بالمعروف والنهي عن المنكر.\n- تحقق الأمن: الأمن من ثمرات الإيمان بالله.", "order": 1}, {"title": "الإسلام والرسالات السماوية", "domain": "العقيدة والفكر", "body": "## الدين عند الله الإسلام\n- الإسلام بمعناه العام: الاستسلام لله بالتوحيد والطاعة، وهو دين جميع الأنبياء.\n- الإسلام بمعناه الخاص: الرسالة الخاتمة التي جاء بها محمد ﷺ.\n- الرسالات السماوية متحدة في مصدرها (الله تعالى) وفي غايتها (عبادة الله وحده)، ومتكاملة، والرسالة الخاتمة نسخت ما قبلها.\n\n## اليهودية\n- مصادرها: الكتاب المقدس (العهد القديم) والتلمود.\n- من انحرافاتها العقدية: التجسيم في تصور الإله، والطعن في الأنبياء، والاعتقاد بأن النسب يمنح التفضيل، والنفعية والوثنية.\n\n## النصرانية\n- مصادرها: الكتاب المقدس بعهديه القديم والجديد، والتقليد الكنسي.\n- من انحرافاتها العقدية: التثليث، وعقيدة الخطيئة والخلاص، ومنح رجال الدين سلطة التحليل والتحريم.\n\n## الإسلام\n- عقيدته: التوحيد وأركان الإيمان الستة، ومصدراه القرآن الكريم والسنة النبوية.\n- خصائص الرسالة الخاتمة: عامة تخاطب جميع الناس، جامعة لمحاسن الرسالات السابقة، خالدة غير مرهونة بزمن، وقد تكفّل الله بحفظها.", "order": 2}, {"title": "وسائل القرآن الكريم في تثبيت العقيدة الإسلامية", "domain": "القرآن الكريم والحديث الشريف", "body": "## أسباب الانحراف عن العقيدة الصحيحة\n- الجهل بأصول العقيدة وقلة الاهتمام بتعلمها.\n- التقليد الأعمى للآباء والأجداد.\n- التعصب والغلو في الدين.\n- الغفلة عن تدبر آيات الله الكونية.\n- الانغماس في الملذات والشهوات.\n\n## وسائل القرآن في تثبيتها\n- التذكير بمراقبة الله تعالى لخلقه.\n- إثارة العقل والوجدان بالتأمل في الكون.\n- رسم الصور المحببة للمؤمنين وما أعدّ الله لهم.\n- رسم صور الكافرين المنفّرة وما توعدهم الله به.\n- مناقشة الانحرافات بالحجة والدليل.", "order": 3}, {"title": "العقل في القرآن الكريم", "domain": "القرآن الكريم والحديث الشريف", "body": "- مفهوم العقل: قوة الإدراك والتمييز التي يفهم بها الإنسان ويتفكر ويفرّق بين النافع والضار.\n- أهميته: خاطبه القرآن في آيات كثيرة ودعا إلى التفكر والتدبر، وجعله مناط التكليف.\n- دوره في تمحيص الأفكار والموروثات: يزن العقل ما يُنقل إليه بالحجة والدليل ولا يقبل التقليد الأعمى.\n- حدود استعماله: يعجز العقل عن إدراك حقائق الغيب مثل ذات الله وكيفية صفاته، فيقف عند ما ورد به الوحي.\n- من الأحكام والفوائد: وجوب التفكر ونبذ التقليد الأعمى، وصيانة العقل من كل ما يفسده.", "order": 4}, {"title": "المساواة أمام أحكام الشريعة الإسلامية", "domain": "القرآن الكريم والحديث الشريف", "body": "## الحديث\n- موضوعه قصة المرأة المخزومية التي سرقت، وسعي بعض الناس إلى الشفاعة لها عند النبي ﷺ حتى لا تُقام عليها العقوبة.\n- أنكر النبي ﷺ الشفاعة في حد من حدود الله، وبيّن أن هلاك الأمم السابقة كان بتطبيق القانون على الضعيف وتركه على الشريف.\n\n## الإيضاح\n- مفهوم المساواة: تساوي الناس أمام الشرع في الحقوق والواجبات والعقوبات دون تمييز بجاه أو نسب أو مال.\n- من آثار تطبيقها في العقوبات: تحقيق العدل، وهيبة أحكام الشرع، وثقة الناس بالقضاء، وانتشار الأمن.\n- حكم الشفاعة في الحدود: لا تجوز بعد رفع القضية إلى الحاكم.\n- من آثار الشفاعة في الحدود: ضياع الحقوق، وإشاعة الظلم، وفساد المجتمع.", "order": 5}, {"title": "الصحة النفسية والجسمية في القرآن الكريم", "domain": "القرآن الكريم والحديث الشريف", "body": "## الصحة النفسية\n- مفهومها: سلامة النفس واطمئنانها وتوازنها.\n- من طرق حفظها: الفهم الصحيح للوجود والمصير، وتقوية الصلة بالله بالذكر والعبادات، والتزكية وحسن الأخلاق.\n\n## الصحة الجسمية\n- مفهومها: سلامة البدن وقدرته على أداء وظائفه.\n- من طرق حفظها: الالتزام بالسلوكيات الصحية من وقاية وعلاج وتأهيل، والإعفاء من بعض الفرائض عند المرض، كالفطر في رمضان للمريض.", "order": 6}, {"title": "القيم في القرآن الكريم", "domain": "القرآن الكريم والحديث الشريف", "body": "- مفهوم القيم: المبادئ والمعايير الأخلاقية التي توجّه سلوك الإنسان وتحكم تعامله.\n- القيم الفردية: الصدق والحياء والأمانة.\n- القيم الأسرية: المودة والرحمة، والمعاشرة بالمعروف.\n- القيم الاجتماعية: التكافل الاجتماعي والتعاون.\n- القيم السياسية: العدل والشورى والطاعة بالمعروف.\n- لهذه القيم آثار طيبة على الفرد والأسرة والمجتمع، فهي أساس الاستقرار وحسن العلاقات.", "order": 7}, {"title": "الوقف في الإسلام", "domain": "القرآن الكريم والحديث الشريف", "body": "- تعريفه: حبس الأصل وتسبيل منفعته أو ثمرته في وجه من وجوه الخير.\n- حكمه: مستحب ومشروع بالسنة، وهو من الصدقة الجارية التي يستمر أجرها.\n- آثاره: دوام الأجر للواقف، وسدّ حاجات الفقراء والمحتاجين، وتحقيق التكافل، ودعم العلم والمرافق العامة.\n- أمثلة: وقف المساجد والمدارس والمستشفيات والآبار، وقد كان للوقف دور كبير في الحضارة الإسلامية.", "order": 8}, {"title": "الحرية الشخصية ومدى ارتباطها بحقوق الآخرين", "domain": "القرآن الكريم والحديث الشريف", "body": "- مفهوم الحرية الشخصية: قدرة الإنسان على التصرف في شؤونه باختياره.\n- ضوابطها: ألا تضر بالآخرين، وألا تخالف أحكام الشرع.\n- المجتمع كسفينة يركبها الجميع: إن تُرك من يفسد فيها هلك الجميع، وإن أُخذ على يده نجا وأنجى غيره.\n- مسؤولية تغيير المنكر مسؤولية جماعية يشترك فيها أفراد المجتمع.\n- مراتب تغيير المنكر: باليد عند القدرة، ثم باللسان، ثم بالقلب وهو أضعف الإيمان.\n- من شروط الأمر بالمعروف والنهي عن المنكر: العلم بالحكم، وألا يؤدي إلى منكر أكبر، والرفق في الأسلوب.", "order": 9}, {"title": "مقاصد الشريعة الإسلامية", "domain": "الفقه وأصوله", "body": "- تعريفها: الغايات والحِكَم التي قصدها الشارع من وضع الأحكام.\n- المقصد العام: تحقيق مصالح العباد في الدنيا والآخرة بجلب المنافع ودفع المضار.\n\n## أقسام المقاصد\n- الضرورية: ما لا تقوم الحياة بدونه، وهي حفظ الدين والنفس والعقل والنسل والمال.\n- الحاجية: ما يرفع الحرج والمشقة عن الناس، كالرخص وإباحة البيع والإجارة.\n- التحسينية: ما يتعلق بمكارم الأخلاق وحسن الآداب، كستر العورة وآداب الطعام.\n\n## أهمية الترتيب\n- عند التعارض تُقدَّم الضروريات على الحاجيات، والحاجيات على التحسينيات.", "order": 10}, {"title": "منهج الإسلام في محاربة الانحراف والجريمة", "domain": "الفقه وأصوله", "body": "## المفهوم\n- الانحراف: الخروج عن الاستقامة وما أقرّه الشرع.\n- الجريمة: فعل محرّم شرعاً يُعاقب عليه.\n\n## الجانب الوقائي\n- تقوية الإيمان والوازع الديني.\n- الحث على العبادات ومكارم الأخلاق.\n\n## الجانب العلاجي (العقابي)\n- العقوبات في الإسلام ثلاثة أنواع: الحدود وهي عقوبات مقدّرة شرعاً، والقصاص وهو المماثلة في القتل والجراح، والتعزير وهو عقوبة غير مقدّرة يقدّرها الحاكم.\n- من خصائص العقوبات: العدل والتناسب مع الجريمة، وتحقيق الردع.\n- الحكمة منها: حفظ الضروريات الخمس، وزجر الجاني، وردع غيره، وحماية المجتمع.", "order": 11}, {"title": "من مصادر التشريع الإسلامي", "domain": "الفقه وأصوله", "body": "## مرونة الشريعة\n- تعدد مصادر التشريع يجعل الشريعة صالحة لكل زمان ومكان.\n\n## الإجماع\n- تعريفه: اتفاق مجتهدي الأمة في عصر من العصور على حكم شرعي بعد وفاة النبي ﷺ.\n- حجيته: دليل شرعي يجب العمل به.\n- أنواعه: إجماع صريح، وهو أن يصرّح كل المجتهدين برأيهم؛ وإجماع سكوتي، وهو أن يقول بعضهم ويسكت الباقون بعد علمهم دون إنكار.\n- مثال: إجماع الصحابة على خلافة أبي بكر الصديق رضي الله عنه.\n\n## القياس\n- تعريفه: إلحاق فرع لا نص فيه بأصل ورد فيه نص في الحكم لعلة مشتركة بينهما.\n- حجيته: دليل معتبر عند جمهور العلماء.\n- أركانه الأربعة: الأصل، والفرع، وحكم الأصل، والعلة.\n- مثال: قياس المخدرات على الخمر في التحريم لعلة الإسكار.\n\n## المصلحة المرسلة\n- تعريفها: مصلحة لم يرد نص شرعي بإلغائها ولا باعتبارها بعينها.\n- حجيتها: اعتبرها كثير من العلماء دليلاً بشروط.\n- من شروط العمل بها: أن تكون حقيقية لا وهمية، وعامة لا خاصة بفرد، وألا تعارض نصاً أو إجماعاً.\n- أمثلة: توثيق عقود الزواج، وتنظيم المرور وترقيم المركبات، وإنشاء السجون.", "order": 12}, {"title": "مدخل إلى علم الميراث", "domain": "الفقه وأصوله", "body": "- تعريفه: انتقال مال الميت إلى ورثته الأحياء بعد وفاته وفق أحكام الشرع.\n- مشروعيته: ثابتة بالقرآن (آيات المواريث في سورة النساء) والسنة والإجماع.\n- الحكمة منه: تفتيت الثروة وتوزيعها على الأقارب، وتحقيق العدل والتكافل بين أفراد الأسرة.\n\n## الحقوق المتعلقة بالتركة (بالترتيب)\n- تجهيز الميت ودفنه.\n- سداد ديونه.\n- تنفيذ وصيته في حدود ثلث التركة.\n- توزيع الباقي على الورثة.\n\n## الأركان والشروط\n- أركانه: المورِّث، والوارث، والمال الموروث.\n- شروطه: موت المورِّث حقيقة أو حكماً، وحياة الوارث بعده، والعلم بجهة الإرث.\n\n## الأسباب والموانع\n- أسباب الميراث: الزوجية والقرابة والولاء.\n- موانعه: القتل العمد، واختلاف الدين، والرق.", "order": 13}, {"title": "الورثة وطرق إرثهم", "domain": "الفقه وأصوله", "body": "## طرق الإرث\n- بالفرض: أخذ نصيب مقدّر شرعاً، وهو النصف والربع والثمن والثلثان والثلث والسدس.\n- بالتعصيب: أخذ ما بقي بعد أصحاب الفروض.\n- بالفرض والتعصيب معاً، كالأب مع وجود البنت.\n\n## الوارثون\n- من الرجال: الابن وابن الابن، والأب والجد، والأخ، والزوج.\n- من النساء: البنت وبنت الابن، والأم والجدة، والأخت، والزوجة.\n\n## معايير التفاوت في الأنصبة\n- درجة القرابة من الميت: كلما اقترب الوارث زاد نصيبه.\n- موقع الجيل الوارث: الجيل المقبل على الحياة يأخذ أكثر من الجيل المدبر عنها.\n- العبء المالي: يُعطى الذكر ضعف الأنثى لأنه المكلّف بالنفقة على الأسرة.", "order": 14}, {"title": "الربا وأحكامه", "domain": "الفقه وأصوله", "body": "## التعريف والحكم\n- الربا لغة الزيادة، وشرعاً زيادة مشروطة في القرض أو البيع على وجه محرّم.\n- حكمه: حرام بنصوص القرآن والسنة، ومن الكبائر.\n- الحكمة من تحريمه: منع استغلال المحتاج، وحفظ أموال الناس من أكلها بالباطل، وتحقيق العدل والتكافل.\n\n## أنواعه\n- ربا الديون: زيادة على الدين مقابل تأجيله، كاقتراض مئة دينار وردّها مئة وعشرة بعد سنة.\n- ربا الفضل: زيادة عند مبادلة مال ربوي بجنسه، كذهب بذهب مع اختلاف المقدار.\n- ربا النسيئة: تأخير قبض أحد البدلين في بيع الأموال الربوية.\n\n## القواعد العامة والتطبيقات\n- قاعدة: كل قرض جرّ نفعاً مشروطاً فهو ربا.\n- تطبيقها على القروض بفائدة، ومعرفة بدائلها المشروعة.", "order": 15}, {"title": "من المعاملات المالية الجائزة", "domain": "الفقه وأصوله", "body": "- المعاملات المالية المعاصرة تخضع لضوابط الشرع، وتجوز منها ما خلا من الربا والغرر والغش.\n\n## بيع الصرف\n- تعريفه: بيع النقد بالنقد، كذهب بفضة أو عملة بعملة.\n- حكمه: جائز بشروط، منها التقابض في مجلس العقد، والتماثل إذا اتحد الجنس.\n- الحكمة منه: تيسير المبادلات بين الناس.\n\n## بيع التقسيط\n- تعريفه: بيع بثمن مؤجل يُسدَّد على أقساط معلومة.\n- حكمه: جائز بشروط، منها تحديد الثمن والأقساط وآجالها عند العقد، وعدم الزيادة في الثمن عند التأخر في السداد.\n- الحكمة منه: التيسير على من لا يملك الثمن دفعة واحدة.\n\n## بيع المرابحة\n- تعريفه: بيع السلعة بمثل ثمنها الأول مع زيادة ربح معلوم.\n- حكمه: جائز بشروط، منها علم المشتري بالثمن الأول وبمقدار الربح، وأن تكون السلعة مملوكة للبائع.", "order": 16}, {"title": "النسب والتبني والكفالة", "domain": "الفقه وأصوله", "body": "## النسب\n- رابطة تنشأ بين الإنسان وأصوله وفروعه بالولادة، ويترتب عليها حقوق كالإرث والنفقة والولاية.\n- يثبت النسب بالزواج الصحيح، وبالإقرار، وبالبينة.\n\n## التبني\n- هو نسبة ولد معروف النسب إلى غير أبيه.\n- محرّم في الإسلام، ولا يترتب عليه ثبوت النسب ولا الإرث.\n\n## الكفالة\n- هي التزام برعاية طفل وتربيته والإنفاق عليه دون نسبته إلى الكافل.\n- مشروعة ومأجور عليها، وقد رغّب النبي ﷺ في كفالة اليتيم، وينظمها قانون الأسرة الجزائري.", "order": 17}, {"title": "العلاقات الاجتماعية بين المسلمين وغيرهم", "domain": "السيرة والحضارة", "body": "- الأصل في الإسلام البر والقسط مع غير المسلمين المسالمين الذين لم يقاتلوا المسلمين في الدين.\n- المبادئ: حرية الاعتقاد، ولا إكراه في الدين، والوفاء بالعهود، والتعايش السلمي.\n- النموذج التطبيقي: صحيفة المدينة التي نظّمت العلاقة بين المسلمين وغيرهم من سكان المدينة.", "order": 18}, {"title": "خطبة الرسول ﷺ في حجة الوداع", "domain": "السيرة والحضارة", "body": "## المناسبة\n- ألقاها النبي ﷺ في عرفة في السنة العاشرة للهجرة، وسُميت حجة الوداع لأنه ودّع فيها الناس وأشار إلى قرب أجله.\n\n## محاورها الكبرى\n- حق الحياة: حرمة الدماء.\n- حق التملك: حرمة الأموال.\n- الحق في الأمن.\n- الحقوق الأسرية: حقوق الزوجين على بعضهما.\n- الحق في المساواة في العدالة: لا فضل لعربي على أعجمي إلا بالتقوى.\n\n## قيمتها\n- القيمة التشريعية: قرّرت أصولاً وأحكاماً ثابتة، منها إبطال ربا الجاهلية.\n- القيمة الحضارية: إعلان لمبادئ إنسانية سبقت المواثيق الحديثة.", "order": 19}], "quiz": {"title": "اختبار قصير في الفقه وأصوله", "unit": "الفقه وأصوله", "order": 1, "questions": [{"q": "ما تعريف الإجماع؟", "o": ["اتفاق عامة الناس على عادة معينة", "اتفاق مجتهدي الأمة في عصر على حكم شرعي", "اتفاق أهل المدينة وحدهم على حكم", "رأي أغلب فقهاء المذهب الواحد"], "a": 1, "w": "الإجماع اتفاق المجتهدين من أمة محمد ﷺ بعد وفاته في عصر من العصور على حكم شرعي."}, {"q": "ما أركان القياس الأربعة؟", "o": ["الأصل والفرع وحكم الأصل والعلة", "الكتاب والسنة والإجماع والاجتهاد", "الواجب والمندوب والمباح والحرام", "المقيس والمقيس عليه والمفتي والمستفتي"], "a": 0, "w": "يقوم القياس على أصل مقيس عليه، وفرع مقيس، وحكم ثابت للأصل، وعلة تجمع بينهما."}, {"q": "المصلحة المرسلة هي مصلحة:", "o": ["شهد الشرع بإلغائها", "شهد لها الشرع باعتبار بنص معين", "لم يرد نص معين باعتبارها ولا بإلغائها", "خاصة بأبواب العبادات دون غيرها"], "a": 2, "w": "سُمّيت مرسلة لأنها مطلقة عن دليل معين يعتبرها أو يلغيها، وهي تحقق مقصداً من مقاصد الشريعة."}, {"q": "أي مما يلي ليس من الضروريات الخمس التي جاءت الشريعة بحفظها؟", "o": ["حفظ الدين", "حفظ النفس", "حفظ الجاه", "حفظ المال"], "a": 2, "w": "الضروريات الخمس: الدين والنفس والعقل والنسل والمال."}, {"q": "ما نوعا الربا في البيوع؟", "o": ["ربا الفضل وربا النسيئة", "ربا الجاهلية وربا الإسلام", "ربا القرض وربا الوقف", "ربا اليد وربا الرجل"], "a": 0, "w": "ربا الفضل زيادة عند مبادلة مال ربوي بجنسه، وربا النسيئة زيادة أو تأخير في القبض مقابل الأجل."}, {"q": "أي مما يلي من أسباب الإرث؟", "o": ["الصداقة", "القرابة", "الجوار", "اختلاف الدين"], "a": 1, "w": "أسباب الإرث ثلاثة: الزوجية والقرابة والولاء."}, {"q": "ما بيع المرابحة؟", "o": ["بيع السلعة بمثل ثمنها الأول مع زيادة ربح معلوم", "بيع السلعة بأقل من ثمنها الأول", "بيع الذهب بالذهب مع التفاضل", "بيع الدين بالدين"], "a": 0, "w": "يذكر البائع ثمن الشراء الأول ثم يبيع بزيادة ربح معلوم يتفق عليه مع المشتري."}]}, "library": [{"title": "خلاصتي للمراجعة النهائية ومنهجية الإجابة", "url": "https://t.me/bac2024islamic1/208", "desc": "PDFملخص للمراجعة النهائية في مادة العلوم الإسلامية مع منهجية الإجابة.", "cat": "الكتب والمراجع العلمية"}, {"title": "أبرز المقارنات والفروقات", "url": "https://t.me/bac2024islamic1/198", "desc": "PDFمذكرة بأبرز المقارنات التي يحتاجها طالب البكالوريا في العلوم الإسلامية.", "cat": "الكتب والمراجع العلمية"}, {"title": "مخططات جميع الدروس مع الخلاصة", "url": "https://t.me/bac2024islamic1/183", "desc": "Driveرابط للخلاصة المفصلة ولمخططات الوحدات المطبوعة من العقيدة إلى خطبة الوداع.", "cat": "الكتب والمراجع العلمية"}, {"title": "مسائل في الربا مع حلولها وأنواعها", "url": "https://t.me/bac2024islamic1/209", "desc": "صورةتمارين محلولة في وحدة الربا، لجميع الشعب.", "cat": "الكتب والمراجع العلمية"}, {"title": "اختبار تجريبي في العلوم الإسلامية 2026", "url": "https://t.me/bac2024islamic1/189", "desc": "PDFاختبار تجريبي للتدرّب على نمط البكالوريا.", "cat": "الكتب والمراجع العلمية"}, {"title": "التصحيح الوزاري لبكالوريا العلوم الإسلامية 2026", "url": "https://t.me/bac2024islamic1/219", "desc": "تصحيحمنشورات التصحيح الوزاري للموضوعين.", "cat": "الكتب والمراجع العلمية"}]};
+(function(){
+"use strict";
+var DOMAINS=['العقيدة والفكر','القرآن الكريم والحديث الشريف','الفقه وأصوله','السيرة والحضارة'];
+var LIBCATS=['القرآن الكريم وعلومه','الحديث وعلومه','العقيدة','الفقه وأصوله','السيرة النبوية','الكتب والمراجع العلمية'];
+var KINDS=['مقال','فائدة علمية','فتوى'];
+var LINKS={tg:'https://t.me/bac2024islamic1',fb:'https://www.facebook.com/share/1WZ48i4LTG/',mail:'Abdelhadikadi1994@gmail.com'};
+
+var S={db:null,user:null,myId:null,isOwner:false,canWrite:null,ready:false,
+  tab:'home',view:null,editing:null,stale:false,asStudent:false,importing:false,
+  lessons:[],quizzes:[],announcements:[],library:[],articles:[],
+  regs:[],approved:[],progress:[],
+  myReg:null,myApproved:null,myProg:{},libCat:'',kind:'',err:{}};
+
+/* ---------- helpers ---------- */
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(e,x)});}else e.appendChild(c.nodeType?c:document.createTextNode(String(c)));}
+function h(t,a){var e=document.createElement(t);a=a||{};
+  for(var k in a){var v=a[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(k==='value')e.value=v;
+    else e.setAttribute(k,v===true?'':v);}
+  for(var i=2;i<arguments.length;i++)add(e,arguments[i]);return e;}
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();
+  var t=h('div',{class:'toast',role:'status'},h('span',null,msg));document.body.appendChild(t);setTimeout(function(){t.remove()},3800);}
+function fmtDate(ms){try{return new Date(ms).toLocaleDateString('ar-DZ-u-nu-latn',{year:'numeric',month:'short',day:'numeric'})}catch(e){return ''}}
+function httpsOnly(u){u=String(u||'').trim();return /^https:\/\//i.test(u)?u:''}
+function byOrder(a,b){return (a.order||0)-(b.order||0)}
+function byNew(a,b){return (b.at||0)-(a.at||0)}
+function pct(a,b){return b?Math.round(a*100/b):0}
+function bodyView(text){var out=h('div',{class:'prose'}),ul=null;
+  String(text||'').split('\n').forEach(function(l){l=l.trim();if(!l){ul=null;return}
+    if(l.indexOf('## ')===0){ul=null;out.appendChild(h('h4',null,l.slice(3)))}
+    else if(l.indexOf('- ')===0){if(!ul){ul=h('ul');out.appendChild(ul)}ul.appendChild(h('li',null,l.slice(2)))}
+    else{ul=null;out.appendChild(h('p',null,l))}});
+  return out;}
+function inp(d,k,a){var e=h('input',Object.assign({type:'text',class:'in'},a||{}));e.value=d[k]==null?'':d[k];e.addEventListener('input',function(){d[k]=e.value});return e}
+function area(d,k,rows,ph){var e=h('textarea',{class:'in',rows:rows||4,placeholder:ph||''});e.value=d[k]||'';e.addEventListener('input',function(){d[k]=e.value});return e}
+function sel(d,k,opts){var e=h('select',{class:'in'},opts.map(function(o){return h('option',{value:o},o)}));if(opts.indexOf(d[k])<0)d[k]=opts[0];e.value=d[k];e.addEventListener('change',function(){d[k]=e.value});return e}
+function field(l,c){return h('label',{class:'f'},l,c)}
+function confirmBtn(label,fn,cls){var b=h('button',{class:'btn sm danger '+(cls||''),type:'button'},label),armed=false,t;
+  b.addEventListener('click',function(){if(!armed){armed=true;b.textContent='تأكيد؟ اضغط مرة أخرى';t=setTimeout(function(){armed=false;b.textContent=label},4000)}else{clearTimeout(t);fn()}});return b}
+function myName(){return (S.myApproved&&S.myApproved.name)||(S.myReg&&S.myReg.name)||'الأستاذ'}
+function mode(){if(!S.db)return 'gate';if(S.isOwner&&!S.asStudent)return 'owner';if(S.isOwner||S.myApproved)return 'student';return 'guest'}
+function refresh(){if(S.editing){S.stale=true;return}render()}
+function closeEditor(){S.editing=null;S.stale=false;render()}
+function setTab(t){S.tab=t;S.view=null;S.editing=null;render();window.scrollTo(0,0)}
+
+/* ---------- data ---------- */
+function sub(path,key,sorter){return S.db.collection(path).onSnapshot(function(snap){
+  S[key]=snap.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});if(sorter)S[key].sort(sorter);S.err[key]='';refresh();},
+  function(e){S.err[key]=e&&e.code||'err';refresh();});}
+function subDoc(path,fn){return S.db.doc(path).onSnapshot(function(s){fn(s.exists?s.data():null);refresh();},function(e){refresh();});}
+function subscribe(){
+  sub('lessons','lessons',byOrder);sub('quizzes','quizzes',byOrder);sub('announcements','announcements',byNew);
+  sub('library','library',byNew);sub('articles','articles',byNew);
+  if(S.isOwner){sub('registrations','regs',byNew);sub('approved','approved',byNew);sub('progress','progress');}
+  if(S.myId){
+    subDoc('registrations/'+S.myId,function(d){S.myReg=d});
+    subDoc('approved/'+S.myId,function(d){S.myApproved=d});
+    subDoc('progress/'+S.myId,function(d){S.myProg=d||{}});
+  }
+}
+async function saveProg(patch){
+  var next=Object.assign({},S.myProg,patch,{name:myName(),at:Date.now()});S.myProg=next;render();
+  try{await S.db.doc('progress/'+S.myId).set(next)}catch(e){toast('تعذّر حفظ تقدمك. تأكد أن حسابك مدعوّ بصلاحية الكتابة.')}
+}
+async function upload(file){
+  if(file.size>32*1024*1024)throw new Error('حجم الملف أكبر من 32 ميغابايت');
+  var a=await claude.use('assets');if(!a)throw new Error('رفع الملفات غير متاح لحسابك');
+  var r=await a.upload(file);var ct=r.contentType||file.type||'';
+  return {id:r.id,url:r.url,name:file.name,kind:ct.indexOf('video/')===0?'video':ct==='application/pdf'?'pdf':ct.indexOf('image/')===0?'image':'file'};
+}
+function fileView(f){
+  if(f.kind==='video')return h('div',null,h('p',{class:'sub'},f.name),h('video',{controls:true,preload:'metadata',src:f.url}));
+  if(f.kind==='image')return h('img',{src:f.url,alt:f.name,style:'max-width:100%;border-radius:.4rem'});
+  return h('a',{class:'btn',href:f.url,target:'_blank',rel:'noopener'},(f.kind==='pdf'?'فتح ملف PDF: ':'فتح الملف: ')+f.name);
+}
+
+/* ---------- shell ---------- */
+function buildTop(){
+  var m=mode(),kids=[h('span',{class:'brand'},'مجلس الشريعة')];
+  if(m==='owner')kids.push(h('span',{class:'pill'},'لوحة الأستاذ'));
+  if(m==='student'&&!S.isOwner)kids.push(h('span',{class:'pill'},myName()));
+  if(S.isOwner)kids.push(h('button',{class:'btn sm',type:'button',onclick:function(){S.asStudent=!S.asStudent;S.tab='home';S.view=null;S.editing=null;render()}},S.asStudent?'العودة إلى لوحة الأستاذ':'معاينة فضاء الطالب'));
+  return h('header',{class:'top'},h('div',{class:'wrap'},kids));
+}
+function tabsFor(m){
+  if(m==='owner')return [['home','نظرة عامة'],['students','الطلبة'],['lessons','الدروس'],['quizzes','الاختبارات'],['ann','الإعلانات'],['library','المكتبة'],['dawah','القسم الدعوي']];
+  if(m==='student')return [['home','الرئيسية'],['lessons','الدروس'],['quizzes','الاختبارات'],['results','نتائجي'],['favs','المفضلة'],['library','المكتبة'],['dawah','القسم الدعوي']];
+  if(m==='guest')return [['home','الرئيسية'],['library','المكتبة'],['dawah','القسم الدعوي']];
+  return [];
+}
+function buildNav(){var m=mode(),t=tabsFor(m);if(!t.length)return h('span');
+  return h('nav',{class:'nav','aria-label':'أقسام المنصة'},h('div',{class:'wrap',role:'tablist'},t.map(function(x){
+    return h('button',{class:'tab',type:'button',role:'tab','aria-selected':S.tab===x[0]?'true':'false',onclick:function(){setTab(x[0])}},x[1])})));}
+function render(){
+  var app=document.getElementById('app'),m=mode(),body;
+  if(!S.ready)body=h('div',{class:'wrap',style:'padding-block:3rem;text-align:center'},'جارٍ فتح المنصة…');
+  else body=h('div',{class:'wrap'},h('main',null,buildMain(m)));
+  app.replaceChildren(buildTop(),buildNav(),body,h('footer',null,h('div',{class:'wrap'},'مجلس الشريعة · الأستاذ قاضي عبد الهادي')));
+}
+function buildMain(m){
+  if(m==='gate')return gate();
+  var t=S.tab;
+  if(m==='owner'){return ({home:ownerHome,students:ownerStudents,lessons:ownerLessons,quizzes:ownerQuizzes,ann:ownerAnn,library:ownerLibrary,dawah:ownerDawah}[t]||ownerHome)();}
+  if(t==='lessons'&&m==='student')return stuLessons();
+  if(t==='quizzes'&&m==='student')return stuQuizzes();
+  if(t==='results'&&m==='student')return stuResults();
+  if(t==='favs'&&m==='student')return stuFavs();
+  if(t==='library')return libraryView();
+  if(t==='dawah')return dawahView();
+  return m==='student'?stuHome():guestHome();
+}
+
+/* ---------- public blocks ---------- */
+function teacherCard(){
+  var mail=h('bdi',{dir:'ltr',style:'user-select:all'},LINKS.mail);
+  return h('div',{class:'card'},h('h3',null,'قاضي عبد الهادي'),
+    h('p',{class:'sub'},'أستاذ العلوم الإسلامية بالتعليم الثانوي منذ 2021 · ثانوية الشهيدة حسيبة بن بوعلي، بريزينة، ولاية البيض'),
+    h('div',{class:'row',style:'margin-top:.6rem'},
+      h('a',{class:'btn',href:LINKS.tg,target:'_blank',rel:'noopener'},'قناة التيليجرام'),
+      h('a',{class:'btn',href:LINKS.fb,target:'_blank',rel:'noopener'},'صفحة فيسبوك'),
+      h('span',{class:'sub'},'البريد: ',mail)));
+}
+function gate(){return [h('div',{class:'banner',role:'img','aria-label':'قاضي عبد الهادي'}),
+  h('div',{class:'card'},h('h2',null,'منصة الأستاذ قاضي عبد الهادي'),
+    h('p',null,'لفتح المنصة سجّل الدخول إلى حسابك في Claude، ثم أعد فتح الرابط.'),
+    h('p',{class:'sub'},'الدروس والاختبارات ومتابعة التقدم تحتاج حساباً مسجلاً.')),
+  teacherCard()];}
+function annList(max){var a=S.announcements.slice(0,max||5);
+  if(!a.length)return h('p',{class:'sub'},'لا توجد إعلانات حالياً.');
+  return h('div',{class:'list'},a.map(function(x){return h('div',{class:'item'},h('div',{class:'t'},h('b',null,x.title),h('span',null,x.text),h('span',{class:'sub'},fmtDate(x.at))))}));}
+
+/* ---------- guest (not approved) ---------- */
+function guestHome(){
+  var st=S.myReg&&S.myReg.status;
+  var panel;
+  if(S.canWrite===false||!S.myId){
+    panel=h('div',{class:'card warn'},h('h3',null,'حسابك للقراءة فقط'),h('p',null,'لإنشاء حساب طالب يلزم أن يدعوك الأستاذ بصلاحية "مساهم" من قائمة المشاركة. أرسل له بريدك المسجل في Claude.'));
+  }else if(S.myReg&&st!=='rejected'&&st!=='suspended'){
+    panel=h('div',{class:'card warn'},h('h3',null,'طلبك قيد المراجعة'),h('p',null,'سجّلتَ باسم '+S.myReg.name+'. سيُفعَّل حسابك بعد موافقة الأستاذ، وتظهر الدروس والاختبارات هنا تلقائياً.'));
+  }else{
+    var d={name:'',cls:'',note:''},msg=null;
+    if(st==='rejected')msg=h('p',{class:'sub'},'لم تتم الموافقة على طلبك السابق. يمكنك إرسال طلب جديد.');
+    if(st==='suspended')msg=h('p',{class:'sub'},'عُلّق حسابك. يمكنك إرسال طلب جديد.');
+    var btn=h('button',{class:'btn primary',type:'button'},'إرسال طلب التسجيل');
+    btn.addEventListener('click',async function(){
+      if(!d.name.trim()){toast('اكتب اسمك الكامل');return}
+      btn.disabled=true;
+      try{await S.db.doc('registrations/'+S.myId).set({name:d.name.trim(),cls:d.cls.trim(),note:d.note.trim(),status:'pending',at:Date.now()});toast('أُرسل طلبك. بانتظار موافقة الأستاذ.')}
+      catch(e){toast('تعذّر إرسال الطلب. اطلب من الأستاذ دعوتك بصلاحية مساهم.');btn.disabled=false}
+    });
+    panel=h('div',{class:'card'},h('h3',null,'إنشاء حساب طالب'),msg,
+      h('div',{class:'form',style:'margin-top:.6rem'},field('الاسم الكامل',inp(d,'name',{autocomplete:'name'})),field('القسم أو الشعبة (مثال: 3 علوم تجريبية)',inp(d,'cls')),field('ملاحظة للأستاذ (اختياري)',inp(d,'note')),btn));
+  }
+  return [h('div',{class:'banner',role:'img','aria-label':'قاضي عبد الهادي'}),h('h2',null,'مرحباً بك في مجلس الشريعة'),panel,h('h3',null,'آخر الإعلانات'),annList(3),teacherCard()];
+}
+
+/* ---------- student ---------- */
+function stuHome(){
+  var done=Object.keys(S.myProg.done||{}).filter(function(id){return S.lessons.some(function(l){return l.id===id})}).length;
+  var q=S.myProg.quizzes||{},qn=Object.keys(q).length;
+  return [h('div',{class:'banner',role:'img','aria-label':'قاضي عبد الهادي'}),
+    h('h2',null,'السلام عليكم يا '+myName()),
+    h('div',{class:'card'},h('div',{class:'row between'},h('b',null,'تقدمك في الدروس'),h('span',null,done+' من '+S.lessons.length)),h('div',{class:'bar',style:'margin-top:.4rem'},h('i',{style:'width:'+pct(done,S.lessons.length)+'%'})),
+      h('p',{class:'sub'},'أنجزت '+qn+' من '+S.quizzes.length+' اختبارات.')),
+    h('h3',null,'آخر الإعلانات'),annList(5)];
+}
+function lessonRow(l,onOpen){
+  var done=(S.myProg.done||{})[l.id],fav=(S.myProg.favs||{})[l.id];
+  return h('button',{class:'item',type:'button',onclick:onOpen},h('span',{class:'t'},h('b',null,l.title)),done?h('span',{class:'tag ok'},'أُنجز'):null,fav?h('span',{class:'tag'},'★ مفضلة'):null);
+}
+function stuLessons(){
+  if(S.view&&S.view.type==='lesson'){
+    var l=S.lessons.filter(function(x){return x.id===S.view.id})[0];
+    if(!l){S.view=null;return stuLessons()}
+    var done=(S.myProg.done||{})[l.id],fav=(S.myProg.favs||{})[l.id];
+    return [h('button',{class:'btn sm',type:'button',style:'justify-self:start',onclick:function(){S.view=null;render()}},'← كل الدروس'),
+      h('span',{class:'sub'},l.domain),h('h2',null,l.title),
+      h('div',{class:'card'},bodyView(l.body)),
+      (l.files||[]).map(fileView),
+      h('div',{class:'row'},
+        h('button',{class:'btn primary',type:'button',onclick:function(){var d=Object.assign({},S.myProg.done);if(done)delete d[l.id];else d[l.id]=Date.now();saveProg({done:d})}},done?'إلغاء علامة الإنجاز':'أتممتُ هذا الدرس'),
+        h('button',{class:'btn',type:'button',onclick:function(){var f=Object.assign({},S.myProg.favs);if(fav)delete f[l.id];else f[l.id]=Date.now();saveProg({favs:f})}},fav?'إزالة من المفضلة':'أضف إلى المفضلة'))];
+  }
+  var out=[h('h2',null,'الدروس')];
+  if(!S.lessons.length)out.push(h('p',{class:'sub'},'لم تُنشر دروس بعد.'));
+  DOMAINS.concat(['أخرى']).forEach(function(d){
+    var ls=S.lessons.filter(function(l){return d==='أخرى'?DOMAINS.indexOf(l.domain)<0:l.domain===d});
+    if(!ls.length)return;out.push(h('div',{class:'dom'},d),h('div',{class:'list'},ls.map(function(l){return lessonRow(l,function(){S.view={type:'lesson',id:l.id};render();window.scrollTo(0,0)})})));});
+  return out;
+}
+function stuFavs(){
+  var f=S.myProg.favs||{},ls=S.lessons.filter(function(l){return f[l.id]});
+  return [h('h2',null,'المفضلة'),ls.length?h('div',{class:'list'},ls.map(function(l){return lessonRow(l,function(){S.tab='lessons';S.view={type:'lesson',id:l.id};render();window.scrollTo(0,0)})})):h('p',{class:'sub'},'لم تضف دروساً إلى المفضلة بعد. افتح أي درس واضغط "أضف إلى المفضلة".')];
+}
+function stuQuizzes(){
+  var v=S.view;
+  if(v&&v.type==='quiz'){
+    var qz=S.quizzes.filter(function(x){return x.id===v.id})[0];if(!qz){S.view=null;return stuQuizzes()}
+    var qs=qz.questions||[],out=[h('button',{class:'btn sm',type:'button',style:'justify-self:start',onclick:function(){S.view=null;render()}},'← كل الاختبارات'),h('h2',null,qz.title)];
+    if(v.score!=null)out.push(h('div',{class:'card'},h('h3',null,'نتيجتك: '+v.score+' من '+qs.length),h('div',{class:'bar',style:'margin:.4rem 0'},h('i',{style:'width:'+pct(v.score,qs.length)+'%'}))));
+    qs.forEach(function(it,qi){
+      var chosen=v.answers[qi];
+      out.push(h('div',{class:'q'},h('h3',null,(qi+1)+'. '+it.q),
+        it.o.map(function(txt,oi){
+          var cls='opt';
+          if(v.score!=null){if(oi===it.a)cls+=' right';else if(oi===chosen)cls+=' wrong'}else if(oi===chosen)cls+=' sel';
+          return h('button',{class:cls,type:'button','aria-pressed':oi===chosen?'true':'false',disabled:v.score!=null,onclick:function(){v.answers[qi]=oi;render()}},txt)}),
+        v.score!=null&&it.w?h('p',{class:'why'},it.w):null));});
+    if(v.score==null)out.push(h('button',{class:'btn primary',type:'button',style:'justify-self:start',onclick:async function(){
+      for(var i=0;i<qs.length;i++){if(v.answers[i]==null){toast('أجب عن كل الأسئلة أولاً');return}}
+      var sc=0;qs.forEach(function(it,i){if(v.answers[i]===it.a)sc++});v.score=sc;
+      var prev=(S.myProg.quizzes||{})[qz.id]||{},all=Object.assign({},S.myProg.quizzes);
+      all[qz.id]={title:qz.title,last:sc,best:Math.max(prev.best||0,sc),total:qs.length,attempts:(prev.attempts||0)+1,at:Date.now()};
+      await saveProg({quizzes:all});window.scrollTo(0,0)}},'تسليم الإجابات'));
+    else out.push(h('button',{class:'btn',type:'button',style:'justify-self:start',onclick:function(){S.view={type:'quiz',id:qz.id,answers:{},score:null};render();window.scrollTo(0,0)}},'إعادة الاختبار'));
+    return out;
+  }
+  var q=S.myProg.quizzes||{};
+  return [h('h2',null,'الاختبارات'),S.quizzes.length?h('div',{class:'list'},S.quizzes.map(function(z){var r=q[z.id];
+    return h('button',{class:'item',type:'button',onclick:function(){S.view={type:'quiz',id:z.id,answers:{},score:null};render();window.scrollTo(0,0)}},
+      h('span',{class:'t'},h('b',null,z.title),h('span',{class:'sub'},(z.unit||'')+' · '+(z.questions||[]).length+' أسئلة')),
+      r?h('span',{class:'tag ok'},'أفضل نتيجة '+r.best+'/'+r.total):h('span',{class:'tag'},'لم يُجرَ'))})):h('p',{class:'sub'},'لم تُنشر اختبارات بعد.')];
+}
+function stuResults(){
+  var q=S.myProg.quizzes||{},ids=Object.keys(q);
+  var done=Object.keys(S.myProg.done||{}).filter(function(id){return S.lessons.some(function(l){return l.id===id})}).length;
+  return [h('h2',null,'نتائجي'),
+    h('div',{class:'card'},h('div',{class:'row between'},h('b',null,'الدروس المنجزة'),h('span',null,done+' من '+S.lessons.length)),h('div',{class:'bar',style:'margin-top:.4rem'},h('i',{style:'width:'+pct(done,S.lessons.length)+'%'}))),
+    ids.length?h('div',{class:'list'},ids.map(function(id){var r=q[id];return h('div',{class:'item'},h('div',{class:'t'},h('b',null,r.title),h('span',{class:'sub'},'آخر محاولة '+r.last+'/'+r.total+' · '+r.attempts+' محاولة · '+fmtDate(r.at))),h('span',{class:'tag ok'},'الأفضل '+r.best+'/'+r.total))})):h('p',{class:'sub'},'لم تُجرِ اختباراً بعد.')];
+}
+
+/* ---------- library & dawah (shared) ---------- */
+function libraryView(){
+  var items=S.library.filter(function(x){return !S.libCat||x.cat===S.libCat});
+  return [h('h2',null,'المكتبة العلمية'),
+    h('div',{class:'chips',role:'group','aria-label':'التصنيف'},[''].concat(LIBCATS).map(function(c){return h('button',{class:'chip',type:'button','aria-pressed':S.libCat===c?'true':'false',onclick:function(){S.libCat=c;render()}},c||'الكل')})),
+    items.length?h('div',{class:'list'},items.map(libItem)):h('p',{class:'sub'},'لا توجد مواد في هذا التصنيف بعد.')];
+}
+function libItem(x){
+  var link=httpsOnly(x.url),f=x.file;
+  return h('div',{class:'item'},h('div',{class:'t'},h('b',null,x.title),x.desc?h('span',null,x.desc):null,h('span',{class:'tag',style:'justify-self:start'},x.cat)),
+    link?h('a',{class:'btn sm',href:link,target:'_blank',rel:'noopener'},'فتح الرابط'):null,
+    f?h('a',{class:'btn sm',href:f.url,target:'_blank',rel:'noopener'},'فتح الملف'):null,
+    S.isOwner&&!S.asStudent?confirmBtn('حذف',function(){S.db.doc('library/'+x.id).delete().then(function(){toast('حُذفت المادة')})}):null);
+}
+function dawahView(){
+  var items=S.articles.filter(function(x){return !S.kind||x.kind===S.kind});
+  return [h('h2',null,'القسم الدعوي'),
+    h('div',{class:'chips',role:'group','aria-label':'النوع'},[''].concat(KINDS).map(function(c){return h('button',{class:'chip',type:'button','aria-pressed':S.kind===c?'true':'false',onclick:function(){S.kind=c;render()}},c||'الكل')})),
+    items.length?h('div',{class:'list'},items.map(function(x){
+      return h('details',{class:'card'},h('summary',{style:'cursor:pointer'},h('b',null,x.title),' ',h('span',{class:'tag'},x.kind)),
+        h('div',{class:'prose',style:'margin-top:.5rem'},bodyView(x.body),
+          x.scholar?h('p',{class:'sub'},'العالم: '+x.scholar):null,
+          x.source?h('p',{class:'sub'},'المصدر: '+x.source):null,
+          S.isOwner&&!S.asStudent?confirmBtn('حذف',function(){S.db.doc('articles/'+x.id).delete().then(function(){toast('حُذف')})}):null));})):h('p',{class:'sub'},'لا توجد مواد في هذا القسم بعد.')];
+}
+
+/* ---------- owner ---------- */
+async function importSeed(){
+  S.importing=true;render();
+  try{
+    for(var i=0;i<SEED.lessons.length;i++){var l=SEED.lessons[i],id='l'+String(l.order).padStart(2,'0');
+      await S.db.doc('lessons/'+id).set({title:l.title,domain:l.domain,body:l.body,order:l.order,files:[],at:Date.now()});}
+    if(!S.quizzes.length)await S.db.doc('quizzes/q01').set({title:SEED.quiz.title,unit:SEED.quiz.unit,order:1,questions:SEED.quiz.questions,at:Date.now()});
+    if(!S.library.length)for(var j=0;j<SEED.library.length;j++){var b=SEED.library[j];
+      await S.db.doc('library/b'+String(j+1).padStart(2,'0')).set({cat:b.cat,title:b.title,desc:b.desc.replace(/^PDF/,'PDF · '),url:b.url,at:Date.now()-j});}
+    toast('استُوردت الدروس والاختبار والمراجع');
+  }catch(e){toast('تعذّر الاستيراد: '+(e&&e.message||'خطأ'))}
+  S.importing=false;render();
+}
+function ownerHome(){
+  var pending=S.regs.filter(function(r){return r.status==='pending'&&!S.approved.some(function(a){return a.id===r.id})});
+  var out=[h('h2',null,'نظرة عامة'),
+    h('div',{class:'grid'},stat(S.approved.length,'طلبة معتمدون'),stat(pending.length,'طلبات بانتظار الموافقة'),stat(S.lessons.length,'دروس'),stat(S.quizzes.length,'اختبارات'))];
+  if(pending.length)out.push(h('div',{class:'card warn'},h('b',null,'لديك '+pending.length+' طلب تسجيل جديد. '),h('button',{class:'btn sm primary',type:'button',onclick:function(){setTab('students')}},'مراجعة الطلبات')));
+  if(!S.lessons.length&&S.err.lessons!=='permission_denied')out.push(h('div',{class:'card'},h('h3',null,'ابدأ بمحتواك الجاهز'),h('p',null,'استورد الدروس التسعة عشر والاختبار القصير وروابط الملخصات من موقعك السابق، ثم عدّلها كما تشاء.'),
+    h('button',{class:'btn primary',type:'button',disabled:S.importing,onclick:importSeed},S.importing?'جارٍ الاستيراد…':'استيراد المحتوى الجاهز')));
+  out.push(h('div',{class:'card'},h('h3',null,'كيف يسجّل الطلبة؟'),
+    h('p',null,'شارك رابط المنصة من زر المشاركة، وامنح طلبتك صلاحية "مساهم" (بالبريد المسجل في Claude أو عبر الرابط إن توفّر ذلك). يرسل الطالب طلب تسجيله فيظهر لك في تبويب "الطلبة" لتقبله أو ترفضه.'),
+    h('p',{class:'sub'},'من يحمل صلاحية قراءة فقط يرى المكتبة والقسم الدعوي ولا يستطيع التسجيل ولا حفظ نتائجه.')));
+  out.push(h('h3',null,'آخر الإعلانات'),annList(3));
+  return out;
+}
+function stat(n,l){return h('div',{class:'stat'},h('b',null,String(n)),l)}
+function ownerStudents(){
+  var pending=S.regs.filter(function(r){return r.status==='pending'&&!S.approved.some(function(a){return a.id===r.id})});
+  var pm={};S.progress.forEach(function(p){pm[p.id]=p});
+  var out=[h('h2',null,'الطلبة'),h('h3',null,'طلبات التسجيل')];
+  out.push(pending.length?h('div',{class:'list'},pending.map(function(r){
+    return h('div',{class:'item'},h('div',{class:'t'},h('b',null,r.name),h('span',{class:'sub'},(r.cls||'—')+' · '+fmtDate(r.at)),r.note?h('span',null,r.note):null),
+      h('button',{class:'btn sm primary',type:'button',onclick:async function(){try{await S.db.doc('approved/'+r.id).set({name:r.name,cls:r.cls||'',at:Date.now()});await S.db.doc('registrations/'+r.id).update({status:'approved'});toast('فُعّل حساب '+r.name)}catch(e){toast('تعذّر التفعيل')}}},'قبول'),
+      h('button',{class:'btn sm danger',type:'button',onclick:async function(){try{await S.db.doc('registrations/'+r.id).update({status:'rejected'});toast('رُفض الطلب')}catch(e){toast('تعذّر الرفض')}}},'رفض'))})):h('p',{class:'sub'},'لا توجد طلبات معلّقة.'));
+  out.push(h('h3',null,'الطلبة المعتمدون ('+S.approved.length+')'));
+  out.push(S.approved.length?h('div',{class:'list'},S.approved.map(function(a){
+    var p=pm[a.id]||{},done=Object.keys(p.done||{}).length,qz=p.quizzes||{},ids=Object.keys(qz),avg=ids.length?Math.round(ids.reduce(function(s,i){return s+pct(qz[i].best,qz[i].total)},0)/ids.length):null;
+    return h('div',{class:'item'},h('div',{class:'t'},h('b',null,a.name),h('span',{class:'sub'},(a.cls||'—')+' · دروس منجزة '+done+'/'+S.lessons.length+' · اختبارات '+ids.length+(avg==null?'':' · متوسط أفضل النتائج '+avg+'%'))),
+      confirmBtn('تعليق الحساب',async function(){try{await S.db.doc('approved/'+a.id).delete();await S.db.doc('registrations/'+a.id).update({status:'suspended'});toast('عُلّق الحساب')}catch(e){toast('تعذّر التعليق')}}))})):h('p',{class:'sub'},'لم تعتمد أي طالب بعد.'));
+  return out;
+}
+function ownerLessons(){
+  if(S.editing&&S.editing.type==='lesson')return lessonEditor();
+  return [h('div',{class:'row between'},h('h2',null,'الدروس'),h('button',{class:'btn primary',type:'button',onclick:function(){S.editing={type:'lesson',d:{title:'',domain:DOMAINS[0],order:S.lessons.length+1,body:'',files:[]}};render()}},'درس جديد')),
+    S.lessons.length?h('div',{class:'list'},S.lessons.map(function(l){return h('div',{class:'item'},h('div',{class:'t'},h('b',null,l.title),h('span',{class:'sub'},l.domain+((l.files||[]).length?' · '+l.files.length+' مرفق':''))),
+      h('button',{class:'btn sm',type:'button',onclick:function(){S.editing={type:'lesson',id:l.id,d:JSON.parse(JSON.stringify(l))};render()}},'تعديل'),
+      confirmBtn('حذف',function(){S.db.doc('lessons/'+l.id).delete().then(function(){toast('حُذف الدرس')})}))})):h('p',{class:'sub'},'لا توجد دروس. أضف درساً أو استورد المحتوى الجاهز من "نظرة عامة".')];
+}
+function lessonEditor(){
+  var E=S.editing,d=E.d,files=h('div',{class:'list'});
+  function drawFiles(){files.replaceChildren.apply(files,(d.files||[]).map(function(f,i){return h('div',{class:'item'},h('span',{class:'t'},f.name+' ('+(f.kind==='video'?'فيديو':f.kind==='pdf'?'PDF':'ملف')+')'),h('button',{class:'btn sm danger',type:'button',onclick:function(){d.files.splice(i,1);drawFiles()}},'إزالة'))}))}
+  drawFiles();
+  var status=h('span',{class:'sub'}),pick=h('input',{type:'file',class:'in',accept:'application/pdf,video/mp4,video/webm,image/*'});
+  pick.addEventListener('change',async function(){var f=pick.files[0];if(!f)return;status.textContent='جارٍ الرفع…';
+    try{var r=await upload(f);d.files=(d.files||[]).concat([r]);status.textContent='';drawFiles()}catch(e){status.textContent=e.message||'تعذّر الرفع'}pick.value=''});
+  var save=h('button',{class:'btn primary',type:'button'},'حفظ الدرس');
+  save.addEventListener('click',async function(){
+    if(!d.title.trim()){toast('اكتب عنوان الدرس');return}save.disabled=true;
+    var ref=E.id?S.db.doc('lessons/'+E.id):S.db.collection('lessons').doc();
+    try{await ref.set({title:d.title.trim(),domain:d.domain,order:Number(d.order)||0,body:d.body||'',files:d.files||[],at:Date.now()});toast('حُفظ الدرس');closeEditor()}catch(e){toast('تعذّر الحفظ');save.disabled=false}});
+  return h('div',{class:'form'},h('h2',null,E.id?'تعديل الدرس':'درس جديد'),
+    field('العنوان',inp(d,'title')),field('الميدان',sel(d,'domain',DOMAINS)),field('الترتيب',inp(d,'order',{type:'number'})),
+    field('نص الدرس (سطر يبدأ بـ ## عنوان فرعي، وسطر يبدأ بـ - نقطة)',area(d,'body',12)),
+    h('div',{class:'card'},h('b',null,'مرفقات (PDF، فيديو، صورة، حتى 32 ميغابايت)'),files,h('div',{style:'margin-top:.5rem'},pick),status),
+    h('div',{class:'row'},save,h('button',{class:'btn',type:'button',onclick:closeEditor},'إلغاء')));
+}
+function ownerQuizzes(){
+  if(S.editing&&S.editing.type==='quiz')return quizEditor();
+  return [h('div',{class:'row between'},h('h2',null,'الاختبارات'),h('button',{class:'btn primary',type:'button',onclick:function(){S.editing={type:'quiz',d:{title:'',unit:'',order:S.quizzes.length+1,questions:[blankQ()]}};render()}},'اختبار جديد')),
+    S.quizzes.length?h('div',{class:'list'},S.quizzes.map(function(z){
+      var n=S.progress.filter(function(p){return p.quizzes&&p.quizzes[z.id]}).length;
+      return h('div',{class:'item'},h('div',{class:'t'},h('b',null,z.title),h('span',{class:'sub'},(z.unit||'')+' · '+(z.questions||[]).length+' أسئلة · أجراه '+n+' طالب')),
+        h('button',{class:'btn sm',type:'button',onclick:function(){S.editing={type:'quiz',id:z.id,d:JSON.parse(JSON.stringify(z))};render()}},'تعديل'),
+        confirmBtn('حذف',function(){S.db.doc('quizzes/'+z.id).delete().then(function(){toast('حُذف الاختبار')})}))})):h('p',{class:'sub'},'لا توجد اختبارات بعد.')];
+}
+function blankQ(){return {q:'',o:['','','',''],a:0,w:''}}
+function quizEditor(){
+  var E=S.editing,d=E.d,box=h('div',{class:'form'});
+  function draw(){box.replaceChildren.apply(box,d.questions.map(function(it,qi){
+    var radios=it.o.map(function(_,oi){
+      var r=h('input',{type:'radio',name:'ans'+qi,'aria-label':'الإجابة الصحيحة'});r.checked=it.a===oi;r.addEventListener('change',function(){it.a=oi});
+      return h('div',{class:'row',style:'flex-wrap:nowrap'},r,inp(it.o,oi,{placeholder:'الخيار '+(oi+1)}))});
+    return h('div',{class:'qed'},h('div',{class:'row between'},h('b',null,'السؤال '+(qi+1)),d.questions.length>1?h('button',{class:'btn sm danger',type:'button',onclick:function(){d.questions.splice(qi,1);draw()}},'حذف السؤال'):null),
+      field('نص السؤال',area(it,'q',2)),h('span',{class:'sub'},'حدّد الخيار الصحيح بالدائرة'),radios,field('شرح الإجابة (يظهر بعد التسليم)',area(it,'w',2)))}))}
+  draw();
+  var save=h('button',{class:'btn primary',type:'button'},'حفظ الاختبار');
+  save.addEventListener('click',async function(){
+    if(!d.title.trim()){toast('اكتب عنوان الاختبار');return}
+    for(var i=0;i<d.questions.length;i++){var it=d.questions[i];var opts=it.o.filter(function(x){return x.trim()});
+      if(!it.q.trim()||opts.length<2||!it.o[it.a]||!it.o[it.a].trim()){toast('أكمل السؤال '+(i+1)+': نص وخياران على الأقل وإجابة صحيحة غير فارغة');return}}
+    save.disabled=true;var ref=E.id?S.db.doc('quizzes/'+E.id):S.db.collection('quizzes').doc();
+    try{await ref.set({title:d.title.trim(),unit:d.unit||'',order:Number(d.order)||0,questions:d.questions.map(function(it){return {q:it.q.trim(),o:it.o.map(function(x){return x.trim()}),a:it.a,w:(it.w||'').trim()}}),at:Date.now()});toast('حُفظ الاختبار');closeEditor()}catch(e){toast('تعذّر الحفظ');save.disabled=false}});
+  return h('div',{class:'form'},h('h2',null,E.id?'تعديل الاختبار':'اختبار جديد'),field('العنوان',inp(d,'title')),field('الوحدة أو الميدان',inp(d,'unit')),field('الترتيب',inp(d,'order',{type:'number'})),
+    box,h('button',{class:'btn',type:'button',style:'justify-self:start',onclick:function(){d.questions.push(blankQ());draw()}},'+ إضافة سؤال'),
+    h('div',{class:'row'},save,h('button',{class:'btn',type:'button',onclick:closeEditor},'إلغاء')));
+}
+function ownerAnn(){
+  var d={title:'',text:''};var btn=h('button',{class:'btn primary',type:'button'},'نشر الإعلان');
+  var t=inp(d,'title'),x=area(d,'text',3);
+  btn.addEventListener('click',async function(){if(!d.title.trim()){toast('اكتب عنوان الإعلان');return}btn.disabled=true;
+    try{await S.db.collection('announcements').add({title:d.title.trim(),text:(d.text||'').trim(),at:Date.now()});d.title='';d.text='';t.value='';x.value='';toast('نُشر الإعلان')}catch(e){toast('تعذّر النشر')}btn.disabled=false});
+  return [h('h2',null,'الإعلانات والتنبيهات'),h('div',{class:'card form'},field('العنوان',t),field('النص',x),btn),
+    S.announcements.length?h('div',{class:'list'},S.announcements.map(function(a){return h('div',{class:'item'},h('div',{class:'t'},h('b',null,a.title),h('span',null,a.text),h('span',{class:'sub'},fmtDate(a.at))),confirmBtn('حذف',function(){S.db.doc('announcements/'+a.id).delete()}))})):h('p',{class:'sub'},'لا توجد إعلانات.')];
+}
+function ownerLibrary(){
+  var d={cat:LIBCATS[0],title:'',desc:'',url:'',file:null},st=h('span',{class:'sub'});
+  var pick=h('input',{type:'file',class:'in',accept:'application/pdf,image/*,video/mp4,video/webm,text/plain'});
+  pick.addEventListener('change',async function(){var f=pick.files[0];if(!f)return;st.textContent='جارٍ الرفع…';
+    try{d.file=await upload(f);st.textContent='رُفع: '+f.name}catch(e){st.textContent=e.message||'تعذّر الرفع'}});
+  var btn=h('button',{class:'btn primary',type:'button'},'إضافة إلى المكتبة');
+  var t=inp(d,'title'),de=inp(d,'desc'),u=inp(d,'url',{dir:'ltr',placeholder:'https://'});
+  btn.addEventListener('click',async function(){
+    if(!d.title.trim()){toast('اكتب عنوان المادة');return}
+    if(d.url.trim()&&!httpsOnly(d.url)){toast('الرابط يجب أن يبدأ بـ https://');return}
+    if(!d.url.trim()&&!d.file){toast('أضف رابطاً أو ارفع ملفاً');return}
+    btn.disabled=true;var rec={cat:d.cat,title:d.title.trim(),desc:d.desc.trim(),url:d.url.trim(),at:Date.now()};if(d.file)rec.file={id:d.file.id,url:d.file.url,name:d.file.name,kind:d.file.kind};
+    try{await S.db.collection('library').add(rec);d.title='';d.desc='';d.url='';d.file=null;t.value='';de.value='';u.value='';pick.value='';st.textContent='';toast('أُضيفت المادة')}catch(e){toast('تعذّرت الإضافة')}btn.disabled=false});
+  return [h('h2',null,'المكتبة العلمية'),h('div',{class:'card form'},field('التصنيف',sel(d,'cat',LIBCATS)),field('العنوان',t),field('وصف قصير (اختياري)',de),field('رابط (https)',u),field('أو ارفع ملفاً (PDF أو صورة أو فيديو)',pick),st,btn),
+    S.library.length?h('div',{class:'list'},S.library.map(libItem)):h('p',{class:'sub'},'المكتبة فارغة.')];
+}
+function ownerDawah(){
+  var d={kind:KINDS[0],title:'',body:'',scholar:'',source:''};
+  var t=inp(d,'title'),b=area(d,'body',6,'يمكنك استعمال ## للعناوين و - للنقاط'),sc=inp(d,'scholar'),so=inp(d,'source');
+  var btn=h('button',{class:'btn primary',type:'button'},'نشر');
+  btn.addEventListener('click',async function(){if(!d.title.trim()||!d.body.trim()){toast('أكمل العنوان والنص');return}
+    if(d.kind==='فتوى'&&!d.source.trim()){toast('الفتوى تحتاج ذكر المصدر');return}btn.disabled=true;
+    try{await S.db.collection('articles').add({kind:d.kind,title:d.title.trim(),body:d.body.trim(),scholar:d.scholar.trim(),source:d.source.trim(),at:Date.now()});d.title='';d.body='';d.scholar='';d.source='';t.value='';b.value='';sc.value='';so.value='';toast('نُشر')}catch(e){toast('تعذّر النشر')}btn.disabled=false});
+  return [h('h2',null,'القسم الدعوي'),h('div',{class:'card form'},field('النوع',sel(d,'kind',KINDS)),field('العنوان',t),field('النص',b),field('العالم (للفتاوى)',sc),field('المصدر (إلزامي للفتوى)',so),btn),dawahView().slice(1)];
+}
+
+/* ---------- start ---------- */
+render();
+setTimeout(function(){if(!S.ready){S.ready=true;render()}},12000);
+(async function(){
+  try{S.db=await claude.use('db')}catch(e){S.db=null}
+  try{S.user=await claude.use('user')}catch(e){S.user=null}
+  if(S.user){
+    try{S.isOwner=!!(await S.user.isOwner())}catch(e){}
+    try{S.myId=await S.user.id()}catch(e){}
+    try{S.canWrite=await S.user.can('data.write')}catch(e){}
+  }
+  S.ready=true;
+  if(S.db&&(S.myId||S.isOwner))subscribe();
+  render();
+})();
+})();
+</script>
+
+</body></html>
