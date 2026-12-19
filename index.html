@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مجلس الشريعة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="موقع شخصي ومنصة تعليمية لأستاذ في الشريعة الإسلامية. فيه فهرس دروس في الفقه وأصوله والقواعد الفقهية والمقاصد، واختبار قصير تفاعلي، وبطاقات مراجعة للمصطلحات، وصفحة تعريف وتواصل. واجهة عربية من اليمين إلى اليسار بألوان خضراء هادئة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-width green hero, then a sticky-free tab strip over a single reading column (max ~44rem). */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --fg:#17302A; --muted:#55675F; --line:#D3DBD5;
+  --brand:#1F5A4C; --brand-fg:#FFFFFF; --soft:#E3ECE7; --gold:#8A5E0E;
+  --good:#1E7A4A; --bad:#B3392F;
+  --display:'Amiri','Traditional Arabic','Times New Roman',serif;
+  --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101916; --surface:#17231F; --fg:#E6EEE9; --muted:#9CB0A7; --line:#2B3B35;
+    --brand:#16443A; --brand-fg:#F1F7F4; --soft:#1E2E28; --gold:#D9A441;
+    --good:#5CC48A; --bad:#EE7F73; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101916; --surface:#17231F; --fg:#E6EEE9; --muted:#9CB0A7; --line:#2B3B35;
+  --brand:#16443A; --brand-fg:#F1F7F4; --soft:#1E2E28; --gold:#D9A441;
+  --good:#5CC48A; --bad:#EE7F73; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.8}
+.wrap{max-width:46rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--brand);color:var(--brand-fg);padding-bottom:2.5rem}
+.banner{height:clamp(13rem,46vw,27rem);margin-bottom:2rem;background:#cfc3ae url("banner-kadi.jpg") center 15%/cover no-repeat}
+
+
+.hero .eyebrow{font-size:.9rem;letter-spacing:.04em;opacity:.85;margin:0 0 .5rem}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.25;margin:0 0 .75rem;text-wrap:balance}
+.hero p{margin:0;max-width:34rem;font-size:1.05rem;opacity:.92}
+.hero .name{margin-top:1.25rem;font-weight:600}
+.tabs{display:flex;gap:.25rem;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:1.25rem;padding-bottom:0;scrollbar-width:thin}
+.tab{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:500;padding:.6rem .9rem;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--gold);font-weight:600}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:var(--fg)}}
+.tab:focus-visible,.opt:focus-visible,.card:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{padding-block:1.5rem 3rem}
+.panel[hidden]{display:none}
+h2{font-family:var(--display);font-size:1.7rem;line-height:1.4;margin:0 0 .25rem;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 1.25rem}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);padding:.6rem .8rem;border-radius:6px;margin:0 0 1.25rem}
+.dom{font-family:var(--display);font-size:1.3rem;font-weight:700;margin:1.75rem 0 .5rem;color:var(--brand)}
+:root[data-theme="dark"] .dom{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dom{color:var(--fg)}}
+.lessons{border-top:1px solid var(--line)}
+.lesson{border-bottom:1px solid var(--line)}
+.lesson summary{cursor:pointer;padding:.9rem 0;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary::after{content:"+";font-weight:400;font-size:1.4rem;line-height:1;color:var(--muted);flex:0 0 auto}
+.lesson[open] summary::after{content:"\2212"}
+.lesson summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lbody{padding:0 0 1.1rem}
+.lbody h4{font-family:var(--display);font-size:1.2rem;margin:1rem 0 .15rem;color:var(--brand)}
+:root[data-theme="dark"] .lbody h4{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lbody h4{color:var(--fg)}}
+.lbody ul{margin:.25rem 0 0;padding-inline-start:1.2rem}
+.lbody li{margin-bottom:.4rem}
+.courses a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+.courses a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.courses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.courses li{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.courses h3{margin:0;font-size:1.1rem;font-weight:600}
+.courses p{margin:0;grid-column:1;color:var(--muted);font-size:.95rem}
+.badge{grid-column:2;grid-row:1;align-self:start;font-size:.8rem;padding:.1rem .6rem;border-radius:99px;background:var(--soft);color:var(--fg);white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.q h3{margin:0 0 .75rem;font-size:1.05rem;font-weight:600}
+.opts{display:grid;gap:.5rem}
+.opt{font:inherit;text-align:start;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--soft);font-weight:600}
+.opt.wrong{border-color:var(--bad)}
+.why{margin:.75rem 0 0;font-size:.95rem;color:var(--muted)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;font-weight:600}
+.btn{font:inherit;font-weight:600;background:var(--brand);color:var(--brand-fg);border:0;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.75rem}
+.card{font:inherit;text-align:start;min-height:7.5rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.card .term{font-family:var(--display);font-size:1.4rem;font-weight:700;line-height:1.4}
+.card .hint{font-size:.8rem;color:var(--muted)}
+.card .def{font-size:.95rem}
+.card[aria-pressed="true"]{background:var(--soft)}
+.about p{max-width:38rem}
+.chan{display:inline-block;margin-top:1rem;margin-inline-end:.6rem;background:var(--brand-fg);color:var(--brand);font-weight:600;text-decoration:none;padding:.5rem 1.1rem;border-radius:8px}
+.chan:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.contact a{color:var(--brand);font-weight:600}
+:root[data-theme="dark"] .contact a{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact a{color:var(--fg)}}
+.contact{display:grid;gap:.5rem;margin-top:1rem}
+.contact div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;overflow-wrap:anywhere}
+.contact b{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:1rem 2rem;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.opt,.card,.tab{transition:background-color .15s,border-color .15s}}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="hero">
+  <div class="banner" role="img" aria-label="اسم قاضي عبد الهادي بخط الثلث فوق منظر صحراوي عند الغروب"></div>
+  <div class="wrap">
+    <p class="eyebrow">منصة تعليمية في علوم الشريعة</p>
+    <h1>مجلس الشريعة</h1>
+    <p>دروس في الفقه وأصوله والقواعد الفقهية ومقاصد الشريعة، مع اختبارات قصيرة وبطاقات لمراجعة المصطلحات.</p>
+    <p class="name">الأستاذ قاضي عبد الهادي · أستاذ العلوم الإسلامية بالتعليم الثانوي</p>
+    <a class="chan" href="https://t.me/bac2024islamic1" target="_blank" rel="noopener">قناة التيليجرام</a>
+    <a class="chan" href="https://www.facebook.com/share/1WZ48i4LTG/" target="_blank" rel="noopener">صفحة فيسبوك</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="أقسام الموقع">
+    <button class="tab" role="tab" id="t-courses" aria-controls="p-courses" aria-selected="true">الدروس</button>
+    <button class="tab" role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false">الملخصات</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false">اختبار قصير</button>
+    <button class="tab" role="tab" id="t-cards" aria-controls="p-cards" aria-selected="false">بطاقات المراجعة</button>
+    <button class="tab" role="tab" id="t-about" aria-controls="p-about" aria-selected="false">عن الأستاذ</button>
+  </div>
+
+  <section class="panel" id="p-courses" role="tabpanel" aria-labelledby="t-courses">
+    <h2>فهرس الدروس</h2>
+    <p class="lede">وحدات السنة الثالثة ثانوي في العلوم الإسلامية. اضغط على الوحدة لقراءة ملخصها.</p>
+    <h3 class="dom">العقيدة والفكر</h3>
+    <div class="lessons">
+      <details class="lesson"><summary>العقيدة الإسلامية وأثرها على الفرد والمجتمع</summary><div class="lbody"><h4>التعريف</h4><ul><li>العقيدة الإسلامية هي التصديق الجازم بما يجب لله تعالى من الألوهية والربوبية والأسماء والصفات، وبأركان الإيمان الستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.</li></ul><h4>أثرها في الفرد</h4><ul><li>تعرّف الإنسان على ذاته ومصيره: يعلم أن الله خلقه لعبادته وأن مرجعه إليه.</li><li>الطمأنينة والاستقرار النفسي: يطمئن قلب المؤمن بذكر الله ويرضى بقضائه.</li><li>الاستقامة والبعد عن الانحراف والجريمة: لأن المؤمن يستشعر مراقبة ربه له.</li></ul><h4>أثرها في المجتمع</h4><ul><li>الأخوة والتضامن: توحيد الله يجعل المسلمين إخوة في الشدة والرخاء.</li><li>الصلاح والإصلاح: الإيمان قوة تدفع إلى التغيير الإيجابي، ومنه الأمر بالمعروف والنهي عن المنكر.</li><li>تحقق الأمن: الأمن من ثمرات الإيمان بالله.</li></ul></div></details>
+      <details class="lesson"><summary>الإسلام والرسالات السماوية</summary><div class="lbody"><h4>الدين عند الله الإسلام</h4><ul><li>الإسلام بمعناه العام: الاستسلام لله بالتوحيد والطاعة، وهو دين جميع الأنبياء.</li><li>الإسلام بمعناه الخاص: الرسالة الخاتمة التي جاء بها محمد ﷺ.</li><li>الرسالات السماوية متحدة في مصدرها (الله تعالى) وفي غايتها (عبادة الله وحده)، ومتكاملة، والرسالة الخاتمة نسخت ما قبلها.</li></ul><h4>اليهودية</h4><ul><li>مصادرها: الكتاب المقدس (العهد القديم) والتلمود.</li><li>من انحرافاتها العقدية: التجسيم في تصور الإله، والطعن في الأنبياء، والاعتقاد بأن النسب يمنح التفضيل، والنفعية والوثنية.</li></ul><h4>النصرانية</h4><ul><li>مصادرها: الكتاب المقدس بعهديه القديم والجديد، والتقليد الكنسي.</li><li>من انحرافاتها العقدية: التثليث، وعقيدة الخطيئة والخلاص، ومنح رجال الدين سلطة التحليل والتحريم.</li></ul><h4>الإسلام</h4><ul><li>عقيدته: التوحيد وأركان الإيمان الستة، ومصدراه القرآن الكريم والسنة النبوية.</li><li>خصائص الرسالة الخاتمة: عامة تخاطب جميع الناس، جامعة لمحاسن الرسالات السابقة، خالدة غير مرهونة بزمن، وقد تكفّل الله بحفظها.</li></ul></div></details>
+    </div>
+    <h3 class="dom">القرآن الكريم والحديث الشريف</h3>
+    <div class="lessons">
+      <details class="lesson"><summary>وسائل القرآن الكريم في تثبيت العقيدة الإسلامية</summary><div class="lbody"><h4>أسباب الانحراف عن العقيدة الصحيحة</h4><ul><li>الجهل بأصول العقيدة وقلة الاهتمام بتعلمها.</li><li>التقليد الأعمى للآباء والأجداد.</li><li>التعصب والغلو في الدين.</li><li>الغفلة عن تدبر آيات الله الكونية.</li><li>الانغماس في الملذات والشهوات.</li></ul><h4>وسائل القرآن في تثبيتها</h4><ul><li>التذكير بمراقبة الله تعالى لخلقه.</li><li>إثارة العقل والوجدان بالتأمل في الكون.</li><li>رسم الصور المحببة للمؤمنين وما أعدّ الله لهم.</li><li>رسم صور الكافرين المنفّرة وما توعدهم الله به.</li><li>مناقشة الانحرافات بالحجة والدليل.</li></ul></div></details>
+      <details class="lesson"><summary>العقل في القرآن الكريم</summary><div class="lbody"><ul><li>مفهوم العقل: قوة الإدراك والتمييز التي يفهم بها الإنسان ويتفكر ويفرّق بين النافع والضار.</li><li>أهميته: خاطبه القرآن في آيات كثيرة ودعا إلى التفكر والتدبر، وجعله مناط التكليف.</li><li>دوره في تمحيص الأفكار والموروثات: يزن العقل ما يُنقل إليه بالحجة والدليل ولا يقبل التقليد الأعمى.</li><li>حدود استعماله: يعجز العقل عن إدراك حقائق الغيب مثل ذات الله وكيفية صفاته، فيقف عند ما ورد به الوحي.</li><li>من الأحكام والفوائد: وجوب التفكر ونبذ التقليد الأعمى، وصيانة العقل من كل ما يفسده.</li></ul></div></details>
+      <details class="lesson"><summary>المساواة أمام أحكام الشريعة الإسلامية</summary><div class="lbody"><h4>الحديث</h4><ul><li>موضوعه قصة المرأة المخزومية التي سرقت، وسعي بعض الناس إلى الشفاعة لها عند النبي ﷺ حتى لا تُقام عليها العقوبة.</li><li>أنكر النبي ﷺ الشفاعة في حد من حدود الله، وبيّن أن هلاك الأمم السابقة كان بتطبيق القانون على الضعيف وتركه على الشريف.</li></ul><h4>الإيضاح</h4><ul><li>مفهوم المساواة: تساوي الناس أمام الشرع في الحقوق والواجبات والعقوبات دون تمييز بجاه أو نسب أو مال.</li><li>من آثار تطبيقها في العقوبات: تحقيق العدل، وهيبة أحكام الشرع، وثقة الناس بالقضاء، وانتشار الأمن.</li><li>حكم الشفاعة في الحدود: لا تجوز بعد رفع القضية إلى الحاكم.</li><li>من آثار الشفاعة في الحدود: ضياع الحقوق، وإشاعة الظلم، وفساد المجتمع.</li></ul></div></details>
+      <details class="lesson"><summary>الصحة النفسية والجسمية في القرآن الكريم</summary><div class="lbody"><h4>الصحة النفسية</h4><ul><li>مفهومها: سلامة النفس واطمئنانها وتوازنها.</li><li>من طرق حفظها: الفهم الصحيح للوجود والمصير، وتقوية الصلة بالله بالذكر والعبادات، والتزكية وحسن الأخلاق.</li></ul><h4>الصحة الجسمية</h4><ul><li>مفهومها: سلامة البدن وقدرته على أداء وظائفه.</li><li>من طرق حفظها: الالتزام بالسلوكيات الصحية من وقاية وعلاج وتأهيل، والإعفاء من بعض الفرائض عند المرض، كالفطر في رمضان للمريض.</li></ul></div></details>
+      <details class="lesson"><summary>القيم في القرآن الكريم</summary><div class="lbody"><ul><li>مفهوم القيم: المبادئ والمعايير الأخلاقية التي توجّه سلوك الإنسان وتحكم تعامله.</li><li>القيم الفردية: الصدق والحياء والأمانة.</li><li>القيم الأسرية: المودة والرحمة، والمعاشرة بالمعروف.</li><li>القيم الاجتماعية: التكافل الاجتماعي والتعاون.</li><li>القيم السياسية: العدل والشورى والطاعة بالمعروف.</li><li>لهذه القيم آثار طيبة على الفرد والأسرة والمجتمع، فهي أساس الاستقرار وحسن العلاقات.</li></ul></div></details>
+      <details class="lesson"><summary>الوقف في الإسلام</summary><div class="lbody"><ul><li>تعريفه: حبس الأصل وتسبيل منفعته أو ثمرته في وجه من وجوه الخير.</li><li>حكمه: مستحب ومشروع بالسنة، وهو من الصدقة الجارية التي يستمر أجرها.</li><li>آثاره: دوام الأجر للواقف، وسدّ حاجات الفقراء والمحتاجين، وتحقيق التكافل، ودعم العلم والمرافق العامة.</li><li>أمثلة: وقف المساجد والمدارس والمستشفيات والآبار، وقد كان للوقف دور كبير في الحضارة الإسلامية.</li></ul></div></details>
+      <details class="lesson"><summary>الحرية الشخصية ومدى ارتباطها بحقوق الآخرين</summary><div class="lbody"><ul><li>مفهوم الحرية الشخصية: قدرة الإنسان على التصرف في شؤونه باختياره.</li><li>ضوابطها: ألا تضر بالآخرين، وألا تخالف أحكام الشرع.</li><li>المجتمع كسفينة يركبها الجميع: إن تُرك من يفسد فيها هلك الجميع، وإن أُخذ على يده نجا وأنجى غيره.</li><li>مسؤولية تغيير المنكر مسؤولية جماعية يشترك فيها أفراد المجتمع.</li><li>مراتب تغيير المنكر: باليد عند القدرة، ثم باللسان، ثم بالقلب وهو أضعف الإيمان.</li><li>من شروط الأمر بالمعروف والنهي عن المنكر: العلم بالحكم، وألا يؤدي إلى منكر أكبر، والرفق في الأسلوب.</li></ul></div></details>
+    </div>
+    <h3 class="dom">الفقه وأصوله</h3>
+    <div class="lessons">
+      <details class="lesson"><summary>مقاصد الشريعة الإسلامية</summary><div class="lbody"><ul><li>تعريفها: الغايات والحِكَم التي قصدها الشارع من وضع الأحكام.</li><li>المقصد العام: تحقيق مصالح العباد في الدنيا والآخرة بجلب المنافع ودفع المضار.</li></ul><h4>أقسام المقاصد</h4><ul><li>الضرورية: ما لا تقوم الحياة بدونه، وهي حفظ الدين والنفس والعقل والنسل والمال.</li><li>الحاجية: ما يرفع الحرج والمشقة عن الناس، كالرخص وإباحة البيع والإجارة.</li><li>التحسينية: ما يتعلق بمكارم الأخلاق وحسن الآداب، كستر العورة وآداب الطعام.</li></ul><h4>أهمية الترتيب</h4><ul><li>عند التعارض تُقدَّم الضروريات على الحاجيات، والحاجيات على التحسينيات.</li></ul></div></details>
+      <details class="lesson"><summary>منهج الإسلام في محاربة الانحراف والجريمة</summary><div class="lbody"><h4>المفهوم</h4><ul><li>الانحراف: الخروج عن الاستقامة وما أقرّه الشرع.</li><li>الجريمة: فعل محرّم شرعاً يُعاقب عليه.</li></ul><h4>الجانب الوقائي</h4><ul><li>تقوية الإيمان والوازع الديني.</li><li>الحث على العبادات ومكارم الأخلاق.</li></ul><h4>الجانب العلاجي (العقابي)</h4><ul><li>العقوبات في الإسلام ثلاثة أنواع: الحدود وهي عقوبات مقدّرة شرعاً، والقصاص وهو المماثلة في القتل والجراح، والتعزير وهو عقوبة غير مقدّرة يقدّرها الحاكم.</li><li>من خصائص العقوبات: العدل والتناسب مع الجريمة، وتحقيق الردع.</li><li>الحكمة منها: حفظ الضروريات الخمس، وزجر الجاني، وردع غيره، وحماية المجتمع.</li></ul></div></details>
+      <details class="lesson"><summary>من مصادر التشريع الإسلامي</summary><div class="lbody"><h4>مرونة الشريعة</h4><ul><li>تعدد مصادر التشريع يجعل الشريعة صالحة لكل زمان ومكان.</li></ul><h4>الإجماع</h4><ul><li>تعريفه: اتفاق مجتهدي الأمة في عصر من العصور على حكم شرعي بعد وفاة النبي ﷺ.</li><li>حجيته: دليل شرعي يجب العمل به.</li><li>أنواعه: إجماع صريح، وهو أن يصرّح كل المجتهدين برأيهم؛ وإجماع سكوتي، وهو أن يقول بعضهم ويسكت الباقون بعد علمهم دون إنكار.</li><li>مثال: إجماع الصحابة على خلافة أبي بكر الصديق رضي الله عنه.</li></ul><h4>القياس</h4><ul><li>تعريفه: إلحاق فرع لا نص فيه بأصل ورد فيه نص في الحكم لعلة مشتركة بينهما.</li><li>حجيته: دليل معتبر عند جمهور العلماء.</li><li>أركانه الأربعة: الأصل، والفرع، وحكم الأصل، والعلة.</li><li>مثال: قياس المخدرات على الخمر في التحريم لعلة الإسكار.</li></ul><h4>المصلحة المرسلة</h4><ul><li>تعريفها: مصلحة لم يرد نص شرعي بإلغائها ولا باعتبارها بعينها.</li><li>حجيتها: اعتبرها كثير من العلماء دليلاً بشروط.</li><li>من شروط العمل بها: أن تكون حقيقية لا وهمية، وعامة لا خاصة بفرد، وألا تعارض نصاً أو إجماعاً.</li><li>أمثلة: توثيق عقود الزواج، وتنظيم المرور وترقيم المركبات، وإنشاء السجون.</li></ul></div></details>
+      <details class="lesson"><summary>مدخل إلى علم الميراث</summary><div class="lbody"><ul><li>تعريفه: انتقال مال الميت إلى ورثته الأحياء بعد وفاته وفق أحكام الشرع.</li><li>مشروعيته: ثابتة بالقرآن (آيات المواريث في سورة النساء) والسنة والإجماع.</li><li>الحكمة منه: تفتيت الثروة وتوزيعها على الأقارب، وتحقيق العدل والتكافل بين أفراد الأسرة.</li></ul><h4>الحقوق المتعلقة بالتركة (بالترتيب)</h4><ul><li>تجهيز الميت ودفنه.</li><li>سداد ديونه.</li><li>تنفيذ وصيته في حدود ثلث التركة.</li><li>توزيع الباقي على الورثة.</li></ul><h4>الأركان والشروط</h4><ul><li>أركانه: المورِّث، والوارث، والمال الموروث.</li><li>شروطه: موت المورِّث حقيقة أو حكماً، وحياة الوارث بعده، والعلم بجهة الإرث.</li></ul><h4>الأسباب والموانع</h4><ul><li>أسباب الميراث: الزوجية والقرابة والولاء.</li><li>موانعه: القتل العمد، واختلاف الدين، والرق.</li></ul></div></details>
+      <details class="lesson"><summary>الورثة وطرق إرثهم</summary><div class="lbody"><h4>طرق الإرث</h4><ul><li>بالفرض: أخذ نصيب مقدّر شرعاً، وهو النصف والربع والثمن والثلثان والثلث والسدس.</li><li>بالتعصيب: أخذ ما بقي بعد أصحاب الفروض.</li><li>بالفرض والتعصيب معاً، كالأب مع وجود البنت.</li></ul><h4>الوارثون</h4><ul><li>من الرجال: الابن وابن الابن، والأب والجد، والأخ، والزوج.</li><li>من النساء: البنت وبنت الابن، والأم والجدة، والأخت، والزوجة.</li></ul><h4>معايير التفاوت في الأنصبة</h4><ul><li>درجة القرابة من الميت: كلما اقترب الوارث زاد نصيبه.</li><li>موقع الجيل الوارث: الجيل المقبل على الحياة يأخذ أكثر من الجيل المدبر عنها.</li><li>العبء المالي: يُعطى الذكر ضعف الأنثى لأنه المكلّف بالنفقة على الأسرة.</li></ul></div></details>
+      <details class="lesson"><summary>الربا وأحكامه</summary><div class="lbody"><h4>التعريف والحكم</h4><ul><li>الربا لغة الزيادة، وشرعاً زيادة مشروطة في القرض أو البيع على وجه محرّم.</li><li>حكمه: حرام بنصوص القرآن والسنة، ومن الكبائر.</li><li>الحكمة من تحريمه: منع استغلال المحتاج، وحفظ أموال الناس من أكلها بالباطل، وتحقيق العدل والتكافل.</li></ul><h4>أنواعه</h4><ul><li>ربا الديون: زيادة على الدين مقابل تأجيله، كاقتراض مئة دينار وردّها مئة وعشرة بعد سنة.</li><li>ربا الفضل: زيادة عند مبادلة مال ربوي بجنسه، كذهب بذهب مع اختلاف المقدار.</li><li>ربا النسيئة: تأخير قبض أحد البدلين في بيع الأموال الربوية.</li></ul><h4>القواعد العامة والتطبيقات</h4><ul><li>قاعدة: كل قرض جرّ نفعاً مشروطاً فهو ربا.</li><li>تطبيقها على القروض بفائدة، ومعرفة بدائلها المشروعة.</li></ul></div></details>
+      <details class="lesson"><summary>من المعاملات المالية الجائزة</summary><div class="lbody"><ul><li>المعاملات المالية المعاصرة تخضع لضوابط الشرع، وتجوز منها ما خلا من الربا والغرر والغش.</li></ul><h4>بيع الصرف</h4><ul><li>تعريفه: بيع النقد بالنقد، كذهب بفضة أو عملة بعملة.</li><li>حكمه: جائز بشروط، منها التقابض في مجلس العقد، والتماثل إذا اتحد الجنس.</li><li>الحكمة منه: تيسير المبادلات بين الناس.</li></ul><h4>بيع التقسيط</h4><ul><li>تعريفه: بيع بثمن مؤجل يُسدَّد على أقساط معلومة.</li><li>حكمه: جائز بشروط، منها تحديد الثمن والأقساط وآجالها عند العقد، وعدم الزيادة في الثمن عند التأخر في السداد.</li><li>الحكمة منه: التيسير على من لا يملك الثمن دفعة واحدة.</li></ul><h4>بيع المرابحة</h4><ul><li>تعريفه: بيع السلعة بمثل ثمنها الأول مع زيادة ربح معلوم.</li><li>حكمه: جائز بشروط، منها علم المشتري بالثمن الأول وبمقدار الربح، وأن تكون السلعة مملوكة للبائع.</li></ul></div></details>
+      <details class="lesson"><summary>النسب والتبني والكفالة</summary><div class="lbody"><h4>النسب</h4><ul><li>رابطة تنشأ بين الإنسان وأصوله وفروعه بالولادة، ويترتب عليها حقوق كالإرث والنفقة والولاية.</li><li>يثبت النسب بالزواج الصحيح، وبالإقرار، وبالبينة.</li></ul><h4>التبني</h4><ul><li>هو نسبة ولد معروف النسب إلى غير أبيه.</li><li>محرّم في الإسلام، ولا يترتب عليه ثبوت النسب ولا الإرث.</li></ul><h4>الكفالة</h4><ul><li>هي التزام برعاية طفل وتربيته والإنفاق عليه دون نسبته إلى الكافل.</li><li>مشروعة ومأجور عليها، وقد رغّب النبي ﷺ في كفالة اليتيم، وينظمها قانون الأسرة الجزائري.</li></ul></div></details>
+    </div>
+    <h3 class="dom">السيرة والحضارة</h3>
+    <div class="lessons">
+      <details class="lesson"><summary>العلاقات الاجتماعية بين المسلمين وغيرهم</summary><div class="lbody"><ul><li>الأصل في الإسلام البر والقسط مع غير المسلمين المسالمين الذين لم يقاتلوا المسلمين في الدين.</li><li>المبادئ: حرية الاعتقاد، ولا إكراه في الدين، والوفاء بالعهود، والتعايش السلمي.</li><li>النموذج التطبيقي: صحيفة المدينة التي نظّمت العلاقة بين المسلمين وغيرهم من سكان المدينة.</li></ul></div></details>
+      <details class="lesson"><summary>خطبة الرسول ﷺ في حجة الوداع</summary><div class="lbody"><h4>المناسبة</h4><ul><li>ألقاها النبي ﷺ في عرفة في السنة العاشرة للهجرة، وسُميت حجة الوداع لأنه ودّع فيها الناس وأشار إلى قرب أجله.</li></ul><h4>محاورها الكبرى</h4><ul><li>حق الحياة: حرمة الدماء.</li><li>حق التملك: حرمة الأموال.</li><li>الحق في الأمن.</li><li>الحقوق الأسرية: حقوق الزوجين على بعضهما.</li><li>الحق في المساواة في العدالة: لا فضل لعربي على أعجمي إلا بالتقوى.</li></ul><h4>قيمتها</h4><ul><li>القيمة التشريعية: قرّرت أصولاً وأحكاماً ثابتة، منها إبطال ربا الجاهلية.</li><li>القيمة الحضارية: إعلان لمبادئ إنسانية سبقت المواثيق الحديثة.</li></ul></div></details>
+    </div>
+  </section>
+
+  <section class="panel" id="p-sum" role="tabpanel" aria-labelledby="t-sum" hidden>
+    <h2>الملخصات والمراجع</h2>
+    <p class="lede">ملفات من قناة التيليجرام. كل رابط يفتح المنشور في تيليجرام.</p>
+    <ul class="courses">
+      <li><h3><a href="https://t.me/bac2024islamic1/208" target="_blank" rel="noopener">خلاصتي للمراجعة النهائية ومنهجية الإجابة</a></h3><span class="badge">PDF</span><p>ملخص للمراجعة النهائية في مادة العلوم الإسلامية مع منهجية الإجابة.</p></li>
+      <li><h3><a href="https://t.me/bac2024islamic1/198" target="_blank" rel="noopener">أبرز المقارنات والفروقات</a></h3><span class="badge">PDF</span><p>مذكرة بأبرز المقارنات التي يحتاجها طالب البكالوريا في العلوم الإسلامية.</p></li>
+      <li><h3><a href="https://t.me/bac2024islamic1/183" target="_blank" rel="noopener">مخططات جميع الدروس مع الخلاصة</a></h3><span class="badge">Drive</span><p>رابط للخلاصة المفصلة ولمخططات الوحدات المطبوعة من العقيدة إلى خطبة الوداع.</p></li>
+      <li><h3><a href="https://t.me/bac2024islamic1/209" target="_blank" rel="noopener">مسائل في الربا مع حلولها وأنواعها</a></h3><span class="badge">صورة</span><p>تمارين محلولة في وحدة الربا، لجميع الشعب.</p></li>
+      <li><h3><a href="https://t.me/bac2024islamic1/189" target="_blank" rel="noopener">اختبار تجريبي في العلوم الإسلامية 2026</a></h3><span class="badge">PDF</span><p>اختبار تجريبي للتدرّب على نمط البكالوريا.</p></li>
+      <li><h3><a href="https://t.me/bac2024islamic1/219" target="_blank" rel="noopener">التصحيح الوزاري لبكالوريا العلوم الإسلامية 2026</a></h3><span class="badge">تصحيح</span><p>منشورات التصحيح الوزاري للموضوعين.</p></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <h2>اختبر نفسك</h2>
+    <p class="lede">سبعة أسئلة من الفقه وأصوله والمعاملات والميراث. اختر الإجابة لترى التصحيح فوراً.</p>
+    <div class="score"><span id="score" aria-live="polite">النتيجة: ٠ من ٧</span><button class="btn" id="reset" type="button">إعادة الاختبار</button></div>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="panel" id="p-cards" role="tabpanel" aria-labelledby="t-cards" hidden>
+    <h2>بطاقات المصطلحات</h2>
+    <p class="lede">اقرأ المصطلح، حاول تذكّر تعريفه، ثم اضغط على البطاقة.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel about" id="p-about" role="tabpanel" aria-labelledby="t-about" hidden>
+    <h2>عن الأستاذ</h2>
+    
+    <p>قاضي عبد الهادي، جزائري، أستاذ علوم إسلامية بالتعليم الثانوي منذ 2021. تخصصه العلوم الإسلامية (شريعة وقانون)، وحصل على الليسانس من جامعة الأمير عبد القادر للعلوم الإسلامية، ثم على الماستر من جامعة محمد بوضياف بالمسيلة.</p>
+    <div class="contact">
+      <div><b>فيسبوك</b><a href="https://www.facebook.com/share/1WZ48i4LTG/" target="_blank" rel="noopener">الصفحة الرسمية</a></div>
+      <div><b>قناة التيليجرام</b><a href="https://t.me/bac2024islamic1" target="_blank" rel="noopener">بكالوريا علوم إسلامية 2027 · @bac2024islamic1</a></div>
+      <div><b>البريد الإلكتروني</b><bdi dir="ltr">Abdelhadikadi1994@gmail.com</bdi></div>
+      
+      <div><b>مكان العمل</b>ثانوية الشهيدة حسيبة بن بوعلي، بريزينة، ولاية البيض</div>
+      <div><b>الشهادات</b>ليسانس من جامعة الأمير عبد القادر للعلوم الإسلامية، وماستر في العلوم الإسلامية (شريعة وقانون) من جامعة محمد بوضياف بالمسيلة</div>
+      <div><b>اللغات</b>العربية، والإنجليزية والفرنسية (مستوى متوسط)</div>
+      <div><b>المهارات</b>التدريس، إعداد الدروس والاختبارات، إدارة القسم، التقييم والمتابعة التربوية</div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">مجلس الشريعة</div></footer>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(id){
+    tabs.forEach(function(t){
+      var on=t.id===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id)})});
+
+  var QS=[
+    {q:'ما تعريف الإجماع؟',o:['اتفاق عامة الناس على عادة معينة','اتفاق مجتهدي الأمة في عصر على حكم شرعي','اتفاق أهل المدينة وحدهم على حكم','رأي أغلب فقهاء المذهب الواحد'],a:1,w:'الإجماع اتفاق المجتهدين من أمة محمد ﷺ بعد وفاته في عصر من العصور على حكم شرعي.'},
+    {q:'ما أركان القياس الأربعة؟',o:['الأصل والفرع وحكم الأصل والعلة','الكتاب والسنة والإجماع والاجتهاد','الواجب والمندوب والمباح والحرام','المقيس والمقيس عليه والمفتي والمستفتي'],a:0,w:'يقوم القياس على أصل مقيس عليه، وفرع مقيس، وحكم ثابت للأصل، وعلة تجمع بينهما.'},
+    {q:'المصلحة المرسلة هي مصلحة:',o:['شهد الشرع بإلغائها','شهد لها الشرع باعتبار بنص معين','لم يرد نص معين باعتبارها ولا بإلغائها','خاصة بأبواب العبادات دون غيرها'],a:2,w:'سُمّيت مرسلة لأنها مطلقة عن دليل معين يعتبرها أو يلغيها، وهي تحقق مقصداً من مقاصد الشريعة.'},
+    {q:'أي مما يلي ليس من الضروريات الخمس التي جاءت الشريعة بحفظها؟',o:['حفظ الدين','حفظ النفس','حفظ الجاه','حفظ المال'],a:2,w:'الضروريات الخمس: الدين والنفس والعقل والنسل والمال.'},
+    {q:'ما نوعا الربا في البيوع؟',o:['ربا الفضل وربا النسيئة','ربا الجاهلية وربا الإسلام','ربا القرض وربا الوقف','ربا اليد وربا الرجل'],a:0,w:'ربا الفضل زيادة عند مبادلة مال ربوي بجنسه، وربا النسيئة زيادة أو تأخير في القبض مقابل الأجل.'},
+    {q:'أي مما يلي من أسباب الإرث؟',o:['الصداقة','القرابة','الجوار','اختلاف الدين'],a:1,w:'أسباب الإرث ثلاثة: الزوجية والقرابة والولاء.'},
+    {q:'ما بيع المرابحة؟',o:['بيع السلعة بمثل ثمنها الأول مع زيادة ربح معلوم','بيع السلعة بأقل من ثمنها الأول','بيع الذهب بالذهب مع التفاضل','بيع الدين بالدين'],a:0,w:'يذكر البائع ثمن الشراء الأول ثم يبيع بزيادة ربح معلوم يتفق عليه مع المشتري.'}
+  ];
+  var N=['٠','١','٢','٣','٤','٥','٦','٧'];
+  var box=document.getElementById('quiz'),scoreEl=document.getElementById('score'),score,answered;
+  function build(){
+    score=0;answered=0;box.innerHTML='';scoreEl.textContent='النتيجة: ٠ من '+N[QS.length];
+    QS.forEach(function(item,qi){
+      var d=document.createElement('div');d.className='q';
+      var h=document.createElement('h3');h.textContent=(qi+1)+'. '+item.q;d.appendChild(h);
+      var g=document.createElement('div');g.className='opts';d.appendChild(g);
+      var why=document.createElement('p');why.className='why';why.hidden=true;why.textContent=item.w;d.appendChild(why);
+      item.o.forEach(function(txt,oi){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;
+        b.addEventListener('click',function(){
+          var all=g.querySelectorAll('.opt');
+          all.forEach(function(x,xi){x.disabled=true;if(xi===item.a)x.classList.add('right')});
+          if(oi===item.a){score++}else{b.classList.add('wrong')}
+          why.hidden=false;answered++;
+          scoreEl.textContent='النتيجة: '+N[score]+' من '+N[QS.length]+(answered===QS.length?' · انتهى الاختبار':'');
+        });
+        g.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+  }
+  document.getElementById('reset').addEventListener('click',build);
+  build();
+
+  var CS=[
+    ['الإجماع','اتفاق مجتهدي الأمة في عصر على حكم شرعي.'],
+    ['القياس','إلحاق فرع بأصل في الحكم لعلة جامعة بينهما.'],
+    ['المصلحة المرسلة','مصلحة لم يرد نص معين باعتبارها ولا بإلغائها.'],
+    ['الضروريات الخمس','حفظ الدين والنفس والعقل والنسل والمال.'],
+    ['الوقف','حبس الأصل وتسبيل منفعته في وجوه الخير.'],
+    ['ربا الفضل','زيادة عند مبادلة مال ربوي بجنسه، كذهب بذهب مع اختلاف المقدار.'],
+    ['بيع الصرف','بيع النقد بالنقد، كذهب بفضة أو عملة بعملة.'],
+    ['بيع التقسيط','بيع بثمن مؤجل يُدفع على أقساط معلومة.'],
+    ['التبني','نسبة ولد معروف النسب إلى غير أبيه، وهو محرّم في الإسلام.'],
+    ['الكفالة','رعاية طفل وتربيته والإنفاق عليه دون نسبته إلى الكافل.']
+  ];
+  var cw=document.getElementById('cards');
+  CS.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='card';b.setAttribute('aria-pressed','false');
+    var t=document.createElement('span');t.className='term';t.textContent=c[0];
+    var h=document.createElement('span');h.className='hint';h.textContent='اضغط لإظهار التعريف';
+    var d=document.createElement('span');d.className='def';d.textContent=c[1];d.hidden=true;
+    b.appendChild(t);b.appendChild(h);b.appendChild(d);
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed',on?'true':'false');
+      d.hidden=!on;h.hidden=on;
+    });
+    cw.appendChild(b);
+  });
+})();
+</script>
+
+</body></html>
